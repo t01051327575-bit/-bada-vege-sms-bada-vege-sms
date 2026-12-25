@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130E" media="(prefers-color-scheme: dark)">
+<title>야채집 문자 도우미</title>
+<meta name="description" content="제주특산물&amp;산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
+<link rel="canonical" href="https://t01051327575-bit.github.io/bada-vege-sms/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="야채집 문자">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="야채집 문자 도우미">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="야채집 문자 도우미">
+<meta property="og:description" content="제주특산물&amp;산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
+<meta property="og:url" content="https://t01051327575-bit.github.io/bada-vege-sms/">
+<meta property="og:image" content="https://t01051327575-bit.github.io/bada-vege-sms/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="제주 바다가아름다운 마을에서 보내는 신선한 채소 상자">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="야채집 문자 도우미">
+<meta name="twitter:description" content="제주특산물&amp;산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
+<meta name="twitter:image" content="https://t01051327575-bit.github.io/bada-vege-sms/og-image.jpg">
+<style>
+:root{
+  --bg:#FAF8F2;
+  --card:#FFFFFF;
+  --fill:#F2EEE3;
+  --line:#E6DECB;
+  --text:#1E241D;
+  --quiet:#5B6459;
+  --green:#1E6B3A;
+  --on-green:#FFFFFF;
+  --green-soft:#E1F0E3;
+  --green-deep:#134E2B;
+  --orange:#C96A1B;
+  --orange-text:#9A4A0E;
+  --orange-soft:#FCEBD6;
+  --red:#B3261E;
+  --on-red:#FFFFFF;
+  --red-soft:#FBE7E4;
+  --toast-shadow:0 8px 28px rgb(60 45 20 / .18);
+  --card-edge:0 1px 0 #E9E1CF, 0 6px 16px rgb(80 60 20 / .05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130E;
+    --card:#221F18;
+    --fill:#2E2A21;
+    --line:#3D372B;
+    --text:#F4EFE3;
+    --quiet:#C6BFB0;
+    --green:#6FC28A;
+    --on-green:#0E1F14;
+    --green-soft:#1C3324;
+    --green-deep:#B9E8C7;
+    --orange:#E08A3E;
+    --orange-text:#F2AB68;
+    --orange-soft:#3B2B18;
+    --red:#F28B82;
+    --on-red:#2A0D0A;
+    --red-soft:#3B1F1B;
+    --toast-shadow:0 8px 28px rgb(0 0 0 / .5);
+    --card-edge:0 1px 0 #2F2B21;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size:18px;
+  line-height:1.5;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+}
+[hidden]{display:none !important}
+button,input,textarea,select{font-family:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:12px 16px calc(44px + env(safe-area-inset-bottom));}
+@media (min-width:900px){
+  .wrap{max-width:1120px;padding-top:24px;}
+}
+
+/* header */
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:2px 2px 10px;}
+.app-title{font-family:Jua, Pretendard, sans-serif;font-size:27px;line-height:1.2;margin:0;color:var(--green-deep);letter-spacing:-.01em;font-weight:400;}
+.today{font-size:16px;color:var(--quiet);font-weight:600;margin:0;white-space:nowrap;}
+
+/* hero cover */
+.hero{position:relative;border-radius:22px;overflow:hidden;margin:0 0 12px;background:var(--green-deep);box-shadow:var(--card-edge);}
+.hero-img{display:block;width:100%;height:clamp(108px, 30vw, 190px);object-fit:cover;object-position:center 44%;}
+.hero.no-img .hero-img{visibility:hidden;}
+.hero.no-img{background:linear-gradient(135deg, var(--green), var(--green-deep));}
+.hero-cap{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 10px;background:linear-gradient(to top, rgb(8 24 14 / .94) 0%, rgb(8 24 14 / .82) 45%, rgb(8 24 14 / .35) 76%, rgb(8 24 14 / 0) 100%);color:#fff;}
+.hero-name{font-family:Jua, Pretendard, sans-serif;font-size:23px;line-height:1.25;margin:0;color:#fff;}
+.hero-sub{font-size:14.5px;font-weight:600;margin:2px 0 0;color:#fff;}
+
+/* tabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px;position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0 8px;min-width:0;}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:8px 8px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--text);font-family:Jua, Pretendard, sans-serif;font-size:21px;line-height:1.2;font-weight:400;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s ease-out, background-color .15s ease-out;}
+.tab:active{transform:scale(.97);}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--on-green);}
+.tab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding:0 7px;border-radius:999px;background:var(--red);color:var(--on-red);font-family:Pretendard, system-ui, sans-serif;font-size:15px;font-weight:800;}
+.tab[aria-selected="true"] .tab-badge{background:var(--on-green);color:var(--green);}
+
+/* panels */
+.panel{min-width:0;}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 2px 10px;}
+h2{font-family:Jua, Pretendard, sans-serif;font-size:25px;line-height:1.25;margin:0;font-weight:400;color:var(--text);letter-spacing:-.01em;}
+.count-badge{display:inline-flex;align-items:center;min-height:32px;padding:2px 13px;border-radius:999px;background:var(--green);color:var(--on-green);font-size:16px;font-weight:700;}
+.hint{font-size:15.5px;line-height:1.5;color:var(--quiet);margin:0 2px 12px;}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0;}
+.send-sec{margin-bottom:32px;min-width:0;}
+
+/* tab 1 form */
+.form-card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 16px 20px;box-shadow:var(--card-edge);}
+.field{margin-bottom:18px;}
+.lbl{display:block;font-size:19px;font-weight:800;margin-bottom:8px;color:var(--text);}
+.tfield,.tarea{display:block;width:100%;min-height:58px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--fill);color:var(--text);font-size:19px;line-height:1.4;appearance:none;-webkit-appearance:none;}
+.tarea{min-height:112px;resize:vertical;line-height:1.55;}
+.tfield::placeholder,.tarea::placeholder{color:var(--quiet);opacity:.8;}
+.tfield:focus,.tarea:focus{outline:none;border-color:var(--green);background:var(--card);box-shadow:0 0 0 3px var(--green-soft);}
+.tfield-big{min-height:66px;font-size:23px;font-weight:700;}
+select.tfield{appearance:auto;-webkit-appearance:auto;}
+select.tfield.select-big{appearance:none;-webkit-appearance:none;}
+.consent-toggle{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:var(--fill);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.consent-toggle.on{background:var(--green-soft);border-color:var(--green);}
+.big-check{width:38px;height:38px;flex:none;accent-color:var(--green);margin:0;}
+.consent-text{display:flex;flex-direction:column;line-height:1.3;min-width:0;}
+.consent-text b{font-size:22px;color:var(--text);}
+.consent-text small{font-size:15.5px;color:var(--quiet);font-weight:600;}
+.btn-save{width:100%;min-height:70px;font-size:24px;font-family:Jua, Pretendard, sans-serif;font-weight:400;border-radius:20px;margin-top:4px;}
+.error{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--red-soft);color:var(--red);font-size:17px;font-weight:700;line-height:1.4;}
+.edit-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--green-soft);color:var(--green-deep);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:17px;font-weight:700;}
+.test-banner{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;background:var(--orange-soft);color:var(--orange-text);border:2px solid var(--orange);border-radius:16px;padding:12px 14px;margin:0 0 12px;font-size:16.5px;font-weight:700;line-height:1.45;}
+.test-banner b{font-weight:800;}
+.test-banner .btn{background:var(--card);color:var(--text);border:2px solid var(--line);}
+.test-form{display:flex;gap:8px;flex-wrap:wrap;width:100%;align-items:center;}
+.test-form .tfield{flex:1 1 180px;min-width:0;min-height:54px;font-size:18px;}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:56px;padding:12px 18px;border:0;border-radius:16px;font-size:19px;font-weight:700;line-height:1.25;color:var(--text);background:var(--fill);cursor:pointer;text-decoration:none;text-align:center;white-space:nowrap;transition:transform .12s ease-out, background-color .15s ease-out;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--green);color:var(--on-green);}
+.btn-soft{background:var(--fill);color:var(--text);border:2px solid var(--line);}
+.btn-danger{background:var(--red);color:var(--on-red);border-color:var(--red);}
+.btn-block{display:flex;width:100%;}
+.btn-send{min-height:66px;font-size:23px;border-radius:18px;}
+.btn-sm{min-height:48px;font-size:17px;padding:8px 14px;border-radius:12px;}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+/* cards */
+.card{background:var(--card);border-radius:20px;padding:16px 16px 16px;box-shadow:var(--card-edge);border:1.5px solid var(--line);min-width:0;}
+.send-head{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;margin-bottom:2px;}
+.cname{font-family:Jua, Pretendard, sans-serif;font-size:25px;line-height:1.25;color:var(--text);font-weight:400;}
+.cphone{font-size:16.5px;color:var(--quiet);margin:0 0 12px;}
+.overdue{font-size:15px;font-weight:700;color:var(--red);white-space:nowrap;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0;margin-top:10px;}
+.row2 .btn{font-size:18px;padding:10px 8px;min-height:54px;}
+.badge-consent{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:var(--green-soft);color:var(--green-deep);font-size:15px;font-weight:700;white-space:nowrap;}
+.msg{margin:6px 0 0;padding:12px 14px;background:var(--fill);border-radius:14px;font-size:17px;line-height:1.6;color:var(--text);white-space:pre-wrap;user-select:text;-webkit-user-select:text;}
+.msg-more{margin-top:6px;}
+.msg-more summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:6px 4px;font-size:16px;font-weight:700;color:var(--quiet);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.msg-more summary::-webkit-details-marker{display:none;}
+.msg-more summary::after{content:" ▾";font-size:14px;}
+.msg-more[open] summary::after{content:" ▴";}
+
+/* seasonal picker */
+.select-wrap{position:relative;margin-bottom:10px;min-width:0;}
+.select-big{min-height:66px;font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:21px;padding:10px 42px 10px 16px;background:var(--card);border-color:var(--green);color:var(--text);text-overflow:ellipsis;}
+.select-arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--green-deep);pointer-events:none;}
+.custom-season{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+@media (max-width:520px){ .custom-season{grid-template-columns:1fr;} }
+.ask-line{font-size:16px;line-height:1.5;font-weight:600;color:var(--quiet);background:var(--fill);border-radius:12px;padding:10px 14px;margin:0 0 14px;}
+.quiet-line{font-size:15px;color:var(--quiet);margin:10px 2px 0;line-height:1.5;}
+
+/* empty */
+.empty{padding:26px 16px;text-align:center;background:var(--card);border-radius:20px;border:2px dashed var(--line);}
+.empty-big{font-family:Jua, Pretendard, sans-serif;font-size:22px;line-height:1.35;margin:0 0 6px;color:var(--text);font-weight:400;}
+.empty-sub{font-size:16.5px;color:var(--quiet);margin:0;}
+
+/* done */
+.done-wrap{margin-top:18px;}
+.sub{font-family:Jua, Pretendard, sans-serif;font-size:20px;font-weight:400;margin:0 2px 10px;color:var(--quiet);}
+.sub-count{font-size:15px;font-family:Pretendard, system-ui, sans-serif;font-weight:600;}
+.done-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;}
+.done-info{font-size:17px;color:var(--text);min-width:0;}
+.done-info b{font-weight:700;}
+.done-time{color:var(--quiet);font-size:15px;}
+
+/* settings */
+.settings{margin-top:28px;background:var(--card);border-radius:20px;border:1.5px solid var(--line);box-shadow:var(--card-edge);}
+.settings summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;padding:14px 20px;cursor:pointer;font-family:Jua, Pretendard, sans-serif;font-size:20px;color:var(--text);font-weight:400;-webkit-tap-highlight-color:transparent;}
+.settings summary::-webkit-details-marker{display:none;}
+.settings-sub{font-family:Pretendard, system-ui, sans-serif;font-size:15px;font-weight:600;color:var(--quiet);}
+.chev{transition:transform .15s ease-out;font-size:18px;color:var(--quiet);}
+.settings[open] .chev{transform:rotate(180deg);}
+.settings-body{padding:2px 20px 22px;display:flex;flex-direction:column;gap:26px;}
+.set-block{min-width:0;}
+.set-title{font-size:19px;font-weight:700;margin:0 0 10px;color:var(--text);}
+.set-sub{font-size:15px;font-weight:500;color:var(--quiet);}
+.set-block .hint{margin:6px 0 10px;}
+.set-block .tarea{margin-bottom:4px;font-size:18px;}
+.field-sm{display:block;margin-bottom:12px;}
+.lbl-sm{display:block;font-size:15.5px;font-weight:700;color:var(--quiet);margin-bottom:5px;}
+.field-sm .tfield{min-height:54px;font-size:18px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media (max-width:520px){ .grid2{grid-template-columns:1fr;} }
+.cust-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;}
+.cust-row.confirm-row{background:var(--red-soft);border-color:var(--red);}
+.cust-main{flex:1 1 200px;min-width:0;}
+.cust-name{font-size:19px;font-weight:700;color:var(--text);line-height:1.35;}
+.cust-sub{font-size:15.5px;color:var(--quiet);line-height:1.45;}
+.cust-actions{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;}
+.tag-sample{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;font-size:14px;font-weight:700;background:var(--orange-soft);color:var(--orange-text);vertical-align:2px;}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700;}
+.pill-done{background:var(--green-soft);color:var(--green-deep);}
+.pill-off{background:var(--fill);color:var(--quiet);border:1px solid var(--line);}
+.ask-preview{font-size:17px;line-height:1.55;background:var(--fill);border-radius:14px;padding:12px 14px;margin:0 0 10px;color:var(--text);user-select:text;-webkit-user-select:text;}
+.season-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;}
+.season-row.confirm-row{background:var(--red-soft);border-color:var(--red);}
+.season-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
+.season-name{font-size:19px;font-weight:700;}
+.season-when{font-size:16px;color:var(--quiet);font-weight:600;}
+.badge-now{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--orange-soft);color:var(--orange-text);font-size:14px;font-weight:800;}
+.season-row.editing{flex-direction:column;align-items:stretch;}
+.season-edit-fields{display:grid;grid-template-columns:1fr 110px 110px;gap:8px;}
+@media (max-width:520px){ .season-edit-fields{grid-template-columns:1fr 1fr;} .season-edit-fields .tfield:first-child{grid-column:1 / -1;} }
+.season-edit-btns{display:flex;gap:8px;margin-top:8px;}
+.season-add{border-top:1.5px dashed var(--line);padding-top:14px;margin-top:6px;}
+.footnote{font-size:14.5px;color:var(--quiet);text-align:center;margin:18px 8px 0;line-height:1.5;}
+
+/* copy sheet */
+.sheet-backdrop{position:fixed;inset:0;z-index:70;background:rgb(12 18 12 / .55);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));}
+@media (min-width:600px){ .sheet-backdrop{align-items:center;} }
+.sheet{width:min(100%, 620px);max-height:88vh;overflow:auto;background:var(--card);border-radius:24px;padding:18px 18px 18px;box-shadow:0 8px 28px rgb(0 0 0 / .3);border:1.5px solid var(--line);}
+.sheet-title{margin:0 0 4px;}
+.sheet-who{font-size:17px;font-weight:700;color:var(--text);margin:0 0 8px;user-select:text;-webkit-user-select:text;}
+.sheet-help{font-size:17px;line-height:1.5;color:var(--text);margin:0 0 10px;}
+.sheet-text{width:100%;min-height:160px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--fill);color:var(--text);font-size:18px;line-height:1.55;resize:none;user-select:text;-webkit-user-select:text;}
+.sheet-text:focus{outline:none;border-color:var(--green);}
+.sheet-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:min(92vw, 560px);padding:14px 20px 16px;border-radius:20px;background:var(--green);color:var(--on-green);box-shadow:var(--toast-shadow);text-align:center;pointer-events:none;opacity:0;transform:translate(-50%, 16px);transition:opacity .2s ease-out, transform .2s ease-out;}
+.toast.show{opacity:1;transform:translate(-50%, 0);}
+.toast-main{font-family:Jua, Pretendard, sans-serif;font-size:23px;line-height:1.3;}
+.toast.show .toast-main{animation:stamp .3s cubic-bezier(.2,1.5,.4,1);}
+.toast-sub{font-size:16.5px;font-weight:600;line-height:1.45;margin-top:4px;}
+@keyframes stamp{0%{transform:scale(1.35);opacity:.4}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .btn,.tab,.toast,.chev{transition:none;}
+  .toast.show .toast-main{animation:none;}
+}
+
+@media print{
+  body{background:#fff;}
+  .wrap{max-width:none;padding:0;}
+  .no-print,.tabs,.btn,.hint,#sampleNote,.toast,.settings summary,.chev,.empty,.select-arrow{display:none !important;}
+  .send-sec{margin-bottom:18px;}
+  .card,.cust-row,.done-row,.season-row{break-inside:avoid;box-shadow:none;}
+  .msg{background:#F4F1EA;}
+  .msg-more{display:block !important;}
+  .settings{border:0;box-shadow:none;margin-top:16px;}
+  .settings-body{padding:0;}
+  details .settings-body{display:flex !important;}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1 class="app-title">야채집 문자 도우미</h1>
+    <p class="today" id="todayLabel"></p>
+  </header>
+
+  <section class="hero" id="hero" aria-label="가게 소개">
+    <img id="heroImg" class="hero-img" src="cover.jpg" alt="제주 바다가아름다운 마을에서 보내는 신선한 채소 상자">
+    <div class="hero-cap">
+      <p class="hero-name">바다가아름다운 마을</p>
+      <p class="hero-sub">제주특산물&amp;산야초 · 전국택배 가능</p>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="메뉴">
+    <button type="button" class="tab" id="tabAdd" role="tab" aria-selected="false" aria-controls="panelAdd">1. 손님 적기</button>
+    <button type="button" class="tab" id="tabSend" role="tab" aria-selected="true" aria-controls="panelSend">2. 문자 보내기<span class="tab-badge" id="tabBadge" hidden>0</span></button>
+  </div>
+
+  <div id="testBanner" class="test-banner" role="status" hidden></div>
+
+  <!-- 1. 손님 적기 -->
+  <section class="panel" id="panelAdd" role="tabpanel" aria-labelledby="tabAdd" hidden>
+    <div id="editBanner" class="edit-banner" hidden>
+      <span><span id="editBannerName"></span> 님 정보를 고치는 중이에요.</span>
+      <button type="button" id="cancelEditBtn" class="btn btn-soft btn-sm">고치기 취소</button>
+    </div>
+    <form id="addForm" class="form-card" novalidate aria-label="손님 적기">
+      <label class="field">
+        <span class="lbl">이름</span>
+        <input class="tfield tfield-big" id="fName" type="text" autocomplete="name" placeholder="예: 김순자">
+      </label>
+      <label class="field">
+        <span class="lbl">전화번호</span>
+        <input class="tfield tfield-big" id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678">
+      </label>
+      <div class="field">
+        <label class="consent-toggle" id="consentToggle" for="fConsent">
+          <input type="checkbox" id="fConsent" class="big-check">
+          <span class="consent-text">
+            <b>제철 소식 받기</b>
+            <small>제철 채소가 나오면 문자로 알려드려요</small>
+          </span>
+        </label>
+      </div>
+      <p id="formError" class="error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-save" id="saveBtn">저장하기</button>
+    </form>
+  </section>
+
+  <!-- 2. 문자 보내기 -->
+  <section class="panel" id="panelSend" role="tabpanel" aria-labelledby="tabSend">
+    <section class="send-sec" aria-labelledby="thanksTitle">
+      <div class="sec-head">
+        <h2 id="thanksTitle">오늘 안부 보낼 분</h2>
+        <span class="count-badge" id="dueCount">0명</span>
+      </div>
+      <div id="dueList" class="stack"></div>
+      <div id="doneWrap" class="done-wrap" hidden>
+        <h3 class="sub">오늘 보낸 안부 <span id="doneCount" class="sub-count"></span></h3>
+        <div id="doneList" class="stack"></div>
+      </div>
+    </section>
+
+    <section class="send-sec" aria-labelledby="seasonTitle">
+      <div class="sec-head">
+        <h2 id="seasonTitle">제철 소식 보내기</h2>
+        <span class="count-badge" id="seasonCount">0명</span>
+      </div>
+      <div class="select-wrap">
+        <select id="seasonSelect" class="tfield select-big" aria-label="보낼 제철 품목 고르기"></select>
+        <span class="select-arrow" aria-hidden="true">▾</span>
+      </div>
+      <div id="customSeason" class="custom-season" hidden>
+        <label class="field-sm"><span class="lbl-sm">품목 이름</span><input class="tfield" id="seasonCustomName" type="text" placeholder="예: 한라봉"></label>
+        <label class="field-sm"><span class="lbl-sm">출하 시기 (문자에 들어가요)</span><input class="tfield" id="seasonCustomWhen" type="text" placeholder="예: 12~2월"></label>
+      </div>
+      <p class="ask-line">사장님이 손님께: “제철 채소 나올 때 문자 알려드릴까요?”</p>
+      <div id="seasonList" class="stack"></div>
+      <div id="seasonDoneWrap" class="done-wrap" hidden>
+        <h3 class="sub" id="seasonDoneTitle">이번 달 보낸 분</h3>
+        <div id="seasonDoneList" class="stack"></div>
+      </div>
+      <p id="seasonNote" class="quiet-line"></p>
+    </section>
+  </section>
+
+  <!-- 자세한 설정 (가족이 도울 때) -->
+  <details id="settings" class="settings">
+    <summary>
+      <span>⚙️ 자세한 설정 <span class="settings-sub">(가족이 도울 때)</span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="settings-body">
+      <div class="set-block no-print">
+        <h3 class="set-title">손님 목록 <span id="listCount" class="set-sub"></span></h3>
+        <p class="hint" id="custConsentNote"></p>
+        <div id="custList" class="stack"></div>
+      </div>
+
+      <div class="set-block no-print">
+        <h3 class="set-title">알림 신청 받기</h3>
+        <p class="hint">손님께 “제철 채소 나올 때 문자 알려드릴까요?” 하고 물어보고, 받겠다고 하시면 아래 문구를 문자로 보내 보세요.</p>
+        <p class="ask-preview" id="askPreview"></p>
+        <button type="button" id="copyAskBtn" class="btn btn-primary btn-block" style="min-height:58px;font-size:19px;">알림 신청 안내 문구 복사</button>
+      </div>
+
+      <div class="set-block no-print">
+        <h3 class="set-title">제철 품목 달력 <span class="set-sub">(추가·수정·삭제)</span></h3>
+        <p class="hint">지금 월에 맞는 품목은 ‘지금 제철!’로 표시돼요.</p>
+        <div id="seasonAdminList" class="stack"></div>
+        <form id="seasonAddForm" class="season-add" novalidate>
+          <label class="field-sm"><span class="lbl-sm">새 품목 이름</span>
+            <input class="tfield" id="sAddName" type="text" placeholder="예: 한라봉">
+          </label>
+          <div class="grid2">
+            <label class="field-sm"><span class="lbl-sm">시작 월</span><select class="tfield" id="sAddFrom" aria-label="시작 월"></select></label>
+            <label class="field-sm"><span class="lbl-sm">끝 월</span><select class="tfield" id="sAddTo" aria-label="끝 월"></select></label>
+          </div>
+          <p class="hint">1월~12월로 고르면 ‘연중’으로 나와요.</p>
+          <button type="submit" class="btn btn-soft btn-block">제철 품목 추가</button>
+        </form>
+        <button type="button" id="resetSeason" class="btn btn-soft btn-sm btn-block" style="margin-top:10px;">기본 제철 품목으로 되돌리기</button>
+      </div>
+
+      <div class="set-block no-print">
+        <h3 class="set-title">문구 고치기</h3>
+        <label class="lbl-sm" for="sTpl3">3일 안부 문자 문구</label>
+        <textarea class="tarea" id="sTpl3" rows="4" aria-label="3일 안부 문자 문구"></textarea>
+        <label class="lbl-sm" for="sTplSeason" style="margin-top:14px;display:block;">제철 소식 문자 문구</label>
+        <textarea class="tarea" id="sTplSeason" rows="6" aria-label="제철 소식 문자 문구"></textarea>
+        <p class="hint">바꿔 쓸 수 있는 말: <b>{이름}</b> <b>{품목}</b> <b>{출하시기}</b> <b>{가게}</b> <b>{연락처}</b> <b>{블로그}</b> <b>{수신거부}</b> <b>{주소}</b> <b>{길안내}</b></p>
+        <button id="resetTpl" type="button" class="btn btn-soft btn-sm">기본 문구로 되돌리기</button>
+      </div>
+
+      <div class="set-block no-print">
+        <h3 class="set-title">가게 정보</h3>
+        <label class="field-sm"><span class="lbl-sm">가게 이름</span>
+          <input class="tfield" id="sShop" type="text" autocomplete="organization">
+        </label>
+        <div class="grid2">
+          <label class="field-sm"><span class="lbl-sm">문의 전화</span>
+            <input class="tfield" id="sPhone" type="tel" inputmode="tel">
+          </label>
+          <label class="field-sm"><span class="lbl-sm">무료수신거부 번호</span>
+            <input class="tfield" id="sOptout" type="tel" inputmode="tel">
+          </label>
+        </div>
+        <label class="field-sm"><span class="lbl-sm">블로그 주소</span>
+          <input class="tfield" id="sBlog" type="url" inputmode="url">
+        </label>
+        <label class="field-sm"><span class="lbl-sm">가게 주소 (참고)</span>
+          <input class="tfield" id="sAddress" type="text">
+        </label>
+        <label class="field-sm"><span class="lbl-sm">길안내 링크 (참고)</span>
+          <input class="tfield" id="sMap" type="url" inputmode="url">
+        </label>
+        <p class="hint">문자 문구의 {가게} {연락처} {블로그} {수신거부} 자리에 들어가요. 비워 두면 지금 적힌 기본값으로 나가요.<br>가게 주소·길안내는 참고용 보관이고, 문자에 넣고 싶을 때만 {주소}, {길안내}를 쓰시면 돼요.</p>
+      </div>
+
+      <div class="set-block no-print">
+        <div class="btn-row">
+          <a id="csvBtn" class="btn btn-soft" download="손님목록.csv">CSV(엑셀) 내려받기</a>
+          <button id="printBtn" type="button" class="btn btn-soft">인쇄하기</button>
+        </div>
+        <button id="clearSamplesBtn" type="button" class="btn js-clear-samples btn-block" style="margin-top:10px;background:var(--orange-soft);color:var(--orange-text);border:2px solid var(--orange);" hidden>예시 손님 지우기</button>
+      </div>
+    </div>
+  </details>
+
+  <p id="sampleNote" class="footnote" hidden></p>
+  <p class="footnote">손님 정보는 이 기기 안에만 저장되고, 인터넷으로 어디에도 보내지 않아요.</p>
+</main>
+
+<div id="copySheet" class="sheet-backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle" class="sheet-title">문구 복사 도우미</h2>
+    <p id="sheetWho" class="sheet-who"></p>
+    <p class="sheet-help">아래 글을 <b>길게 눌러</b> 모두 선택한 뒤, <b>복사</b>를 누르세요. 문자 앱에 붙여넣으면 돼요.</p>
+    <textarea id="sheetText" class="sheet-text" readonly aria-label="보낼 문자 문구"></textarea>
+    <div class="sheet-btns">
+      <button type="button" id="sheetSelectAll" class="btn btn-soft">전체 선택</button>
+      <button type="button" id="sheetClose" class="btn btn-primary">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <div class="toast-main" id="toastMain"></div>
+  <div class="toast-sub" id="toastSub"></div>
+</div>
+
+<noscript>이 화면을 쓰려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /*__PURE_START__*/
+  var KEY = {
+    shop:'veggie:shop', phone:'veggie:phone', blog:'veggie:blog', optout:'veggie:optout',
+    address:'veggie:address', map:'veggie:map', tpl3:'veggie:tpl3', tplSeason:'veggie:tplSeason',
+    cust:'veggie:cust:', sent:'veggie:sent:', seasonSent:'veggie:seasonSent:',
+    seasonItem:'veggie:seasonItem:', seeded:'veggie:seeded', seasonSeeded:'veggie:seasonSeeded'
+  };
+  var VEGGIE_EMOJI = {'감귤':'🍊', '청귤':'🍊', '콜라비':'🥬', '비트':'🥬', '초당옥수수':'🌽', '채소꾸러미':'🧺', '꼬깔양배추':'🥬', '방울양배추':'🥬', '미니단호박':'🎃', '겨울당근':'🥕', '겨울감자':'🥔'};
+  var DEFAULT_EMOJI = '🥬';
+  var DEFAULT_SEASON = [
+    { id:'s-1', name:'미니단호박', from:6, to:9, order:1 },
+    { id:'s-2', name:'초당옥수수', from:6, to:8, order:2 },
+    { id:'s-3', name:'청귤', from:8, to:9, order:3 },
+    { id:'s-4', name:'감귤', from:11, to:2, order:4 },
+    { id:'s-5', name:'콜라비', from:11, to:3, order:5 },
+    { id:'s-6', name:'비트', from:10, to:3, order:6 },
+    { id:'s-7', name:'겨울당근', from:12, to:3, order:7 },
+    { id:'s-8', name:'겨울감자', from:12, to:3, order:8 },
+    { id:'s-9', name:'꼬깔양배추', from:11, to:4, order:9 },
+    { id:'s-10', name:'방울양배추', from:11, to:3, order:10 },
+    { id:'s-11', name:'채소꾸러미', from:1, to:12, order:11 }
+  ];
+  var DEFAULT_SHOP = '제주특산물&산야초 · 바다가아름다운 마을';
+  var DEFAULT_PHONE = '010-9701-8393';
+  var DEFAULT_BLOG = 'https://m.blog.naver.com/jindokae2000';
+  var DEFAULT_OPTOUT = '080-424-0100';
+  var DEFAULT_ADDRESS = '제주 제주시 한경면 판포동2길 29';
+  var DEFAULT_MAP = 'https://sm.ok114.kr/map/go/3DD9';
+  var DEFAULT_TPL3 = '{이름}님, {가게}입니다. 주문하신 채소는 잘 받으셨나요? 신선하게 드시고, 궁금한 점 있으시면 언제든 {연락처}으로 연락 주세요. 늘 건강하세요!';
+  var DEFAULT_TPL_SEASON = '(광고) {가게}\n{이름}님, 기다리시던 제철 {품목}({출하시기}) 출하 시작했어요!\n신선한 제철 채소 사진과 소식은 블로그에서 바로 보실 수 있어요. 전국택배 가능합니다.\n블로그: {블로그}\n문의: {연락처}\n무료수신거부 {수신거부}';
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  function ymd(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+
+  function todayStr(d){ return ymd(d || new Date()); }
+
+  function isYmd(s){ return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+
+  function dayNumber(dateStr){
+    var p = dateStr.split('-').map(Number);
+    return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000);
+  }
+
+  function addDays(dateStr, n){
+    if (!isYmd(dateStr)) return '';
+    var p = dateStr.split('-').map(Number);
+    var dt = new Date(p[0], p[1] - 1, p[2] + n);
+    return ymd(dt);
+  }
+
+  function diffDays(a, b){
+    if (!isYmd(a) || !isYmd(b)) return 0;
+    return dayNumber(b) - dayNumber(a);
+  }
+
+  function fmtMD(dateStr){
+    if (!isYmd(dateStr)) return '';
+    return dateStr.slice(5, 7) + '/' + dateStr.slice(8, 10);
+  }
+
+  function fmtKoDate(dateStr){
+    if (!isYmd(dateStr)) return '';
+    var y = Number(dateStr.slice(0, 4));
+    var m = Number(dateStr.slice(5, 7));
+    var d = Number(dateStr.slice(8, 10));
+    var nowY = new Date().getFullYear();
+    var head = (y !== nowY) ? (y + '년 ') : '';
+    return head + m + '월 ' + d + '일';
+  }
+
+  function koDateLabel(d){
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일';
+  }
+
+  function timeHHMM(d){ return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+
+  function monthKeyOf(d){ return (d || new Date()).getFullYear() + '-' + pad2((d || new Date()).getMonth() + 1); }
+
+  function phoneDigits(s){ return String(s == null ? '' : s).replace(/\D/g, ''); }
+
+  function formatPhone(s){
+    var d = phoneDigits(s).slice(0, 11);
+    if (!d) return '';
+    if (d.indexOf('02') === 0){
+      if (d.length <= 2) return d;
+      if (d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2);
+      if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
+      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6);
+    }
+    if (d.length < 4) return d;
+    if (d.length <= 6) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+
+  function isValidPhone(s){
+    var d = phoneDigits(s);
+    return d.length >= 9 && d.length <= 11;
+  }
+
+  function isSampleId(id){ return String(id == null ? '' : id).indexOf('sample-') === 0; }
+
+  function consentOf(c){ return !!(c && c.consent === true); }
+
+  function consentBadgeText(c){
+    if (!consentOf(c)) return '알림 미동의';
+    var md = fmtMD(c.consentDate);
+    return md ? ('알림 동의 (' + md + ')') : '알림 동의';
+  }
+
+  function seasonRangeText(item){
+    if (!item) return '';
+    if (item.text != null && String(item.text).trim() !== '') return String(item.text).trim();
+    var from = Number(item.from), to = Number(item.to);
+    if (from === 1 && to === 12) return '연중';
+    return from + '~' + to + '월';
+  }
+
+  function isInSeason(item, month){
+    if (!item) return false;
+    var from = Number(item.from), to = Number(item.to), m = Number(month);
+    if (item.text != null && String(item.text).trim() !== '' && (item.from == null || item.to == null)) return false;
+    if (!(from >= 1 && from <= 12 && to >= 1 && to <= 12 && m >= 1 && m <= 12)) return false;
+    if (from === 1 && to === 12) return true;
+    if (from <= to) return m >= from && m <= to;
+    return m >= from || m <= to;
+  }
+
+  function seasonEmoji(name){
+    var key = String(name == null ? '' : name).trim();
+    if (VEGGIE_EMOJI[key]) return VEGGIE_EMOJI[key];
+    var names = Object.keys(VEGGIE_EMOJI);
+    for (var i = 0; i < names.length; i++){
+      if (key.indexOf(names[i]) !== -1) return VEGGIE_EMOJI[names[i]];
+    }
+    return DEFAULT_EMOJI;
+  }
+
+  function seasonOptionLabel(item, month){
+    var tag = isInSeason(item, month) ? '지금 제철! ' : '';
+    return tag + seasonEmoji(item.name) + ' ' + item.name + ' (' + seasonRangeText(item) + ')';
+  }
+
+  function sortSeasonItems(items, month){
+    var cur = [], rest = [];
+    (items || []).forEach(function(it){ if (isInSeason(it, month)) cur.push(it); else rest.push(it); });
+    function byOrder(a, b){
+      var oa = Number(a.order) || 0, ob = Number(b.order) || 0;
+      if (oa !== ob) return oa - ob;
+      return String(a.name || '').localeCompare(String(b.name || ''), 'ko');
+    }
+    return cur.sort(byOrder).concat(rest.sort(byOrder));
+  }
+
+  function seasonSentKey(custId, itemName, ym){ return custId + ':' + itemName + ':' + ym; }
+
+  function computeSeasonList(customers, seasonSentMap, itemName, ym){
+    var toSend = [], done = [], skipped = 0;
+    (customers || []).forEach(function(c){
+      if (!c) return;
+      if (!consentOf(c)){ skipped++; return; }
+      var ts = seasonSentMap && seasonSentMap[seasonSentKey(c.id, itemName, ym)];
+      if (ts) done.push({ cust: c, ts: ts });
+      else toSend.push({ cust: c });
+    });
+    function byName(a, b){ return String(a.cust.name || '').localeCompare(String(b.cust.name || ''), 'ko'); }
+    toSend.sort(byName);
+    done.sort(function(a, b){ return new Date(a.ts).getTime() - new Date(b.ts).getTime(); });
+    return { toSend: toSend, done: done, skipped: skipped };
+  }
+
+  function pick(v, fallback){
+    var s = String(v == null ? '' : v).trim();
+    return s || fallback;
+  }
+
+  function baseVars(cust, info){
+    info = info || {};
+    return {
+      '이름': String((cust && cust.name) || '').trim() || '고객',
+      '가게': pick(info.shop, DEFAULT_SHOP),
+      '연락처': pick(info.phone, DEFAULT_PHONE),
+      '블로그': pick(info.blog, DEFAULT_BLOG),
+      '수신거부': pick(info.optout, DEFAULT_OPTOUT),
+      '주소': pick(info.address, DEFAULT_ADDRESS),
+      '길안내': pick(info.map, DEFAULT_MAP)
+    };
+  }
+
+  function fillTemplate(tpl, map){
+    return String(tpl).replace(/\{(이름|품목|출하시기|가게|연락처|블로그|수신거부|주소|길안내)\}/g, function(m, k){
+      return map[k] != null ? map[k] : m;
+    });
+  }
+
+  function buildThanksMessage(cust, tpl, info){
+    var template = (tpl && String(tpl).trim()) ? String(tpl) : DEFAULT_TPL3;
+    return fillTemplate(template, baseVars(cust, info));
+  }
+
+  function buildSeasonMessage(cust, item, tpl, info){
+    var template = (tpl && String(tpl).trim()) ? String(tpl) : DEFAULT_TPL_SEASON;
+    var map = baseVars(cust, info);
+    map['품목'] = (item && item.name) || '';
+    map['출하시기'] = item ? seasonRangeText(item) : '';
+    return fillTemplate(template, map);
+  }
+
+  function buildAskMessage(info){
+    var shop = pick(info && info.shop, DEFAULT_SHOP);
+    return '안녕하세요, ' + shop + '입니다. 감귤·단호박 등 제철 채소 출하 소식을 문자로 받고 싶으시면 이 문자에 \'네\'라고 답장해 주세요!';
+  }
+
+  function computeDue(customers, sentMap, today){
+    var out = [];
+    var list = customers || [];
+    for (var i = 0; i < list.length; i++){
+      var c = list[i];
+      if (!c || !isYmd(c.buyDate)) continue;
+      var due = addDays(c.buyDate, 3);
+      var sentVal = sentMap && sentMap[c.id + ':3'];
+      if (!sentVal && due <= today){
+        out.push({ cust: c, stage: 3, due: due, overdueDays: diffDays(due, today) });
+      }
+    }
+    out.sort(function(a, b){
+      if (a.due !== b.due) return a.due < b.due ? -1 : 1;
+      return String(a.cust.name || '').localeCompare(String(b.cust.name || ''), 'ko');
+    });
+    return out;
+  }
+
+  function csvEscape(v){
+    var s = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function tsToLocal(ts){
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '';
+    return ymd(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function seasonSentParts(seasonSentMap, custId){
+    var parts = [];
+    var prefix = custId + ':';
+    Object.keys(seasonSentMap || {}).forEach(function(k){
+      if (k.indexOf(prefix) !== 0) return;
+      var rest = k.slice(prefix.length);
+      var cut = rest.lastIndexOf(':');
+      if (cut < 0) return;
+      var nm = rest.slice(0, cut);
+      var ym = rest.slice(cut + 1);
+      parts.push(nm + ' ' + ym + ' (' + tsToLocal(seasonSentMap[k]) + ')');
+    });
+    return parts;
+  }
+
+  function buildCSV(customers, sentMap, seasonSentMap){
+    var header = ['이름', '전화번호', '알림동의', '동의일', '구매일', '3일 안내일', '3일 보냄', '제철 안내 보냄', '비고'];
+    var rows = [header];
+    var list = customers || [];
+    for (var i = 0; i < list.length; i++){
+      var c = list[i];
+      var s3 = sentMap && sentMap[c.id + ':3'];
+      var consent = consentOf(c);
+      rows.push([
+        c.name || '',
+        c.phone || '',
+        consent ? '동의' : '미동의',
+        consent ? (c.consentDate || '') : '',
+        c.buyDate || '',
+        addDays(c.buyDate, 3),
+        s3 ? ('보냄(' + tsToLocal(s3) + ')') : '',
+        seasonSentParts(seasonSentMap, c.id).join('; '),
+        (c.sample || isSampleId(c.id)) ? '예시' : ''
+      ]);
+    }
+    var lines = [];
+    for (var r = 0; r < rows.length; r++){
+      var cells = [];
+      for (var c2 = 0; c2 < rows[r].length; c2++) cells.push(csvEscape(rows[r][c2]));
+      lines.push(cells.join(','));
+    }
+    return '\uFEFF' + lines.join('\r\n');
+  }
+
+  function smsHref(phone, message, isIOS){
+    var digits = phoneDigits(phone);
+    var body = encodeURIComponent(String(message == null ? '' : message));
+    return 'sms:' + digits + (isIOS ? '&body=' : '?body=') + body;
+  }
+  /*__PURE_END__*/
+
+  /* 테스트 모드: 주소 뒤에 ?test=<전화번호> 를 붙여 열면 그 번호로 보내는 테스트 손님이 이 브라우저에만 잠깐 생긴다.
+     전화번호는 소스에 적지 않고 주소에서만 읽는다. ?test=1 처럼 번호 없이 열면 번호를 묻는 칸이 나온다. */
+  var TEST = (function(){
+    try {
+      var q = new URLSearchParams(window.location.search);
+      if (!q.has('test')) return null;
+      var digits = phoneDigits(q.get('test') || '');
+      if (digits.length >= 9 && digits.length <= 11) return { ask: false, digits: digits };
+      return { ask: true, digits: '' };
+    } catch (e) { return null; }
+  })();
+  var TEST_CUST_ID = 'sample-test';
+  var TEST_PHONE_KEY = 'veggie:testphone';
+
+  function removeTestCustomer(){
+    localStorage.removeItem(KEY.cust + TEST_CUST_ID);
+    localStorage.removeItem(KEY.sent + TEST_CUST_ID + ':3');
+    var ks = [];
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf(KEY.seasonSent + TEST_CUST_ID + ':') === 0) ks.push(k);
+    }
+    ks.forEach(function(k2){ localStorage.removeItem(k2); });
+  }
+
+  function applyTestMode(){
+    if (!TEST) return;
+    if (TEST.ask){
+      var kept = '';
+      try { kept = localStorage.getItem(TEST_PHONE_KEY) || ''; } catch (e) {}
+      var kd = phoneDigits(kept);
+      if (kd.length >= 9 && kd.length <= 11){ TEST.digits = kd; TEST.ask = false; }
+    }
+    if (TEST.ask) return;
+    try { localStorage.setItem(TEST_PHONE_KEY, TEST.digits); } catch (e2) {}
+    var today = todayStr();
+    var rec = {
+      id: TEST_CUST_ID, name: '테스트', phone: formatPhone(TEST.digits),
+      buyDate: addDays(today, -3), consent: true, consentDate: addDays(today, -3), sample: true
+    };
+    localStorage.setItem(KEY.cust + TEST_CUST_ID, JSON.stringify(rec));
+    localStorage.removeItem(KEY.sent + TEST_CUST_ID + ':3');
+    var ks = [];
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf(KEY.seasonSent + TEST_CUST_ID + ':') === 0) ks.push(k);
+    }
+    ks.forEach(function(k2){ localStorage.removeItem(k2); });
+  }
+
+  function renderTestBanner(){
+    var box = $('#testBanner');
+    if (!box) return;
+    if (!TEST){ box.hidden = true; return; }
+    box.hidden = false;
+    box.textContent = '';
+    if (TEST.ask){
+      var head = el('div', null, ['내 번호로 테스트해 보기 — 테스트할 전화번호를 적어 주세요.']);
+      head.style.flex = '1 1 100%';
+      box.appendChild(head);
+      var form = el('div', { 'class': 'test-form' });
+      var inp = el('input', { 'class': 'tfield', type: 'tel', inputmode: 'tel', autocomplete: 'tel', placeholder: '예: 010-1234-5678', 'aria-label': '테스트할 전화번호' });
+      var go = el('button', { type: 'button', 'class': 'btn btn-soft' }, ['테스트 손님 만들기']);
+      var submitTest = function(){
+        var d = phoneDigits(inp.value);
+        if (d.length < 9 || d.length > 11){ showToast('전화번호를 다시 확인해 주세요', '예: 010-1234-5678'); try { inp.focus(); } catch (e) {} return; }
+        window.location.href = window.location.pathname + '?test=' + d;
+      };
+      go.addEventListener('click', submitTest);
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); submitTest(); } });
+      form.appendChild(inp);
+      form.appendChild(go);
+      box.appendChild(form);
+      return;
+    }
+    var txt = el('div', null, ['테스트 중 · ', el('b', null, [formatPhone(TEST.digits)]), '로 보낼 문자 링크를 만들었어요. 아래 ‘문자 보내기’를 누르면 문자 앱이 열려요.']);
+    txt.style.flex = '1 1 200px';
+    box.appendChild(txt);
+    var clear = el('button', { type: 'button', 'class': 'btn btn-soft btn-sm' }, ['테스트 손님 지우기']);
+    clear.addEventListener('click', function(){
+      removeTestCustomer();
+      window.location.href = window.location.pathname;
+    });
+    box.appendChild(clear);
+  }
+
+  var state = {
+    shop: '',
+    phone: '',
+    blog: '',
+    optout: '',
+    address: '',
+    mapLink: '',
+    tpl3: '',
+    tplSeason: '',
+    customers: [],
+    sent: {},
+    seasonSents: {},
+    seasonItems: [],
+    editingId: null,
+    pendingDeleteId: null,
+    pendingSeasonEditId: null,
+    pendingSeasonDeleteId: null,
+    seasonSel: '',
+    tab: 'send',
+    resetSeasonArmed: false
+  };
+  var toastTimer = null;
+  var csvUrl = '';
+  var resetSeasonTimer = null;
+
+  function $(sel){ return document.querySelector(sel); }
+
+  function el(tag, attrs, children){
+    var node = document.createElement(tag);
+    if (attrs){
+      Object.keys(attrs).forEach(function(k){
+        var v = attrs[k];
+        if (v == null || v === false) return;
+        if (k === 'class') node.className = v;
+        else if (v === true) node.setAttribute(k, '');
+        else node.setAttribute(k, v);
+      });
+    }
+    (children || []).forEach(function(ch){
+      if (ch == null) return;
+      if (typeof ch === 'string' || typeof ch === 'number') node.appendChild(document.createTextNode(String(ch)));
+      else node.appendChild(ch);
+    });
+    return node;
+  }
+
+  function isIOSDevice(){
+    var ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    return (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function readAll(){
+    var shop = localStorage.getItem(KEY.shop) || '';
+    var phone = localStorage.getItem(KEY.phone) || '';
+    var blog = localStorage.getItem(KEY.blog) || '';
+    var optout = localStorage.getItem(KEY.optout) || '';
+    var address = localStorage.getItem(KEY.address) || '';
+    var mapLink = localStorage.getItem(KEY.map) || '';
+    var tpl3 = localStorage.getItem(KEY.tpl3) || '';
+    var tplSeason = localStorage.getItem(KEY.tplSeason) || '';
+    var customers = [];
+    var sent = {};
+    var seasonSents = {};
+    var seasonItems = [];
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (!k) continue;
+      if (k.indexOf(KEY.seasonSent) === 0){
+        seasonSents[k.slice(KEY.seasonSent.length)] = localStorage.getItem(k) || '';
+      } else if (k.indexOf(KEY.cust) === 0){
+        var raw = localStorage.getItem(k);
+        if (raw){
+          try {
+            var rec = JSON.parse(raw);
+            if (rec && rec.id) customers.push(rec);
+          } catch (e) {}
+        }
+      } else if (k.indexOf(KEY.sent) === 0){
+        sent[k.slice(KEY.sent.length)] = localStorage.getItem(k) || '';
+      } else if (k.indexOf(KEY.seasonItem) === 0){
+        var sraw = localStorage.getItem(k);
+        if (sraw){
+          try {
+            var srec = JSON.parse(sraw);
+            if (srec && srec.id && srec.name) seasonItems.push(srec);
+          } catch (e2) {}
+        }
+      }
+    }
+    customers.sort(function(a, b){
+      if (a.buyDate !== b.buyDate) return a.buyDate < b.buyDate ? 1 : -1;
+      return String(a.name || '').localeCompare(String(b.name || ''), 'ko');
+    });
+    seasonItems.sort(function(a, b){
+      var oa = Number(a.order) || 0, ob = Number(b.order) || 0;
+      if (oa !== ob) return oa - ob;
+      return String(a.name || '').localeCompare(String(b.name || ''), 'ko');
+    });
+    return { shop: shop, phone: phone, blog: blog, optout: optout, address: address, mapLink: mapLink, tpl3: tpl3, tplSeason: tplSeason, customers: customers, sent: sent, seasonSents: seasonSents, seasonItems: seasonItems };
+  }
+
+  function reload(){
+    var data = readAll();
+    state.shop = data.shop;
+    state.phone = data.phone;
+    state.blog = data.blog;
+    state.optout = data.optout;
+    state.address = data.address;
+    state.mapLink = data.mapLink;
+    state.tpl3 = data.tpl3;
+    state.tplSeason = data.tplSeason;
+    state.customers = data.customers;
+    state.sent = data.sent;
+    state.seasonSents = data.seasonSents;
+    state.seasonItems = data.seasonItems;
+  }
+
+  function shopInfo(){
+    return { shop: state.shop, phone: state.phone, blog: state.blog, optout: state.optout, address: state.address, map: state.mapLink };
+  }
+
+  function isoAtLocal(dateStr, hour, minute){
+    var p = dateStr.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2], hour || 0, minute || 0).toISOString();
+  }
+
+  function setIfAbsent(key, value){
+    if (localStorage.getItem(key) === null) localStorage.setItem(key, value);
+  }
+
+  function upgradeOldSamples(){
+    var ks = [];
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf(KEY.cust + 'sample-') === 0) ks.push(k);
+    }
+    ks.forEach(function(k2){
+      var rec = null;
+      try { rec = JSON.parse(localStorage.getItem(k2)); } catch (e) { return; }
+      if (!rec || !isSampleId(rec.id)) return;
+      if (Object.prototype.hasOwnProperty.call(rec, 'consent')) return;
+      var isConsent = (rec.id === 'sample-1' || rec.id === 'sample-2');
+      var next = { id: rec.id, name: rec.name, phone: rec.phone, buyDate: rec.buyDate, consent: isConsent, consentDate: isConsent ? (rec.buyDate || '') : '', sample: true };
+      localStorage.setItem(k2, JSON.stringify(next));
+    });
+  }
+
+  function seedIfNeeded(){
+    var seededVal = localStorage.getItem(KEY.seeded);
+    if (seededVal !== null){
+      if (seededVal.indexOf('v2') === 0) return;
+      upgradeOldSamples();
+      localStorage.setItem(KEY.seeded, 'v2:' + new Date().toISOString());
+      return;
+    }
+    var hasCustomer = false;
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf(KEY.cust) === 0){ hasCustomer = true; break; }
+    }
+    if (!hasCustomer && !TEST){
+      var t = todayStr();
+      setIfAbsent(KEY.cust + 'sample-1', JSON.stringify({ id:'sample-1', name:'김순자', phone:'010-1234-5678', buyDate:addDays(t, -3), consent:true, consentDate:addDays(t, -3), sample:true }));
+      setIfAbsent(KEY.cust + 'sample-2', JSON.stringify({ id:'sample-2', name:'박영수', phone:'010-2345-6789', buyDate:addDays(t, -7), consent:true, consentDate:addDays(t, -7), sample:true }));
+      setIfAbsent(KEY.cust + 'sample-3', JSON.stringify({ id:'sample-3', name:'이미경', phone:'010-3456-7890', buyDate:t, consent:false, consentDate:'', sample:true }));
+      setIfAbsent(KEY.sent + 'sample-2:3', isoAtLocal(addDays(t, -4), 10, 0));
+    }
+    localStorage.setItem(KEY.seeded, 'v2:' + new Date().toISOString());
+  }
+
+  function seedSeasonIfNeeded(){
+    if (localStorage.getItem(KEY.seasonSeeded) !== null) return;
+    var has = false;
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf(KEY.seasonItem) === 0){ has = true; break; }
+    }
+    if (!has){
+      DEFAULT_SEASON.forEach(function(it){
+        setIfAbsent(KEY.seasonItem + it.id, JSON.stringify(it));
+      });
+    }
+    localStorage.setItem(KEY.seasonSeeded, new Date().toISOString());
+  }
+
+  function findCustomer(id){
+    for (var i = 0; i < state.customers.length; i++){
+      if (state.customers[i].id === id) return state.customers[i];
+    }
+    return null;
+  }
+
+  function showToast(main, sub){
+    var t = $('#toast');
+    $('#toastMain').textContent = main;
+    $('#toastSub').textContent = sub || '';
+    $('#toastSub').hidden = !sub;
+    t.classList.remove('show');
+    void t.offsetWidth;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 4600);
+  }
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function openCopySheet(who, msg){
+    $('#sheetWho').textContent = who || '';
+    var ta = $('#sheetText');
+    ta.value = msg;
+    $('#copySheet').hidden = false;
+    try {
+      ta.style.height = 'auto';
+      ta.style.height = Math.max(160, ta.scrollHeight + 6) + 'px';
+    } catch (e) {}
+  }
+
+  function closeCopySheet(){
+    $('#copySheet').hidden = true;
+  }
+
+  /* ---- rendering ---- */
+
+  function renderTabs(){
+    var send = state.tab === 'send';
+    $('#tabAdd').setAttribute('aria-selected', send ? 'false' : 'true');
+    $('#tabSend').setAttribute('aria-selected', send ? 'true' : 'false');
+    $('#panelAdd').hidden = send;
+    $('#panelSend').hidden = !send;
+  }
+
+  function showTab(name){
+    state.tab = (name === 'add') ? 'add' : 'send';
+    try { sessionStorage.setItem('veggie:tab', state.tab); } catch (e) {}
+    renderTabs();
+    try { window.scrollTo(0, 0); } catch (e2) {}
+  }
+
+  function msgDetails(msg){
+    var det = el('details', { 'class': 'msg-more' });
+    det.appendChild(el('summary', null, ['보낼 문구 보기']));
+    det.appendChild(el('p', { 'class': 'msg' }, [msg]));
+    return det;
+  }
+
+  function buildDueCard(item){
+    var c = item.cust;
+    var msg = buildThanksMessage(c, state.tpl3, shopInfo());
+    var card = el('article', { 'class': 'card send-card' });
+
+    var head = el('div', { 'class': 'send-head' });
+    head.appendChild(el('span', { 'class': 'cname' }, [c.name + ' 님']));
+    if (item.overdueDays > 0) head.appendChild(el('span', { 'class': 'overdue' }, [item.overdueDays + '일 지남']));
+    card.appendChild(head);
+    card.appendChild(el('div', { 'class': 'cphone' }, [formatPhone(c.phone) + ' · ' + fmtKoDate(c.buyDate) + ' 구매']));
+
+    card.appendChild(el('a', { 'class': 'btn btn-primary btn-send btn-block', 'href': smsHref(c.phone, msg, isIOSDevice()) }, ['문자 보내기']));
+
+    var row2 = el('div', { 'class': 'row2' });
+    var sentBtn = el('button', { type: 'button', 'class': 'btn btn-soft' }, ['보냈어요 ✓']);
+    sentBtn.addEventListener('click', function(){ markThanksSent(c.id); });
+    var copyBtn = el('button', { type: 'button', 'class': 'btn btn-soft' }, ['문구 복사']);
+    copyBtn.addEventListener('click', function(){
+      if (legacyCopy(msg)) showToast('복사했어요!', '문자 앱에 길게 눌러 붙여넣어 보내시면 돼요.');
+      else openCopySheet(c.name + ' 님 · ' + formatPhone(c.phone) + ' · 안부 문자', msg);
+    });
+    row2.appendChild(sentBtn);
+    row2.appendChild(copyBtn);
+    card.appendChild(row2);
+    card.appendChild(msgDetails(msg));
+    return card;
+  }
+
+  function renderDue(){
+    var today = todayStr();
+    var listBox = $('#dueList');
+    listBox.textContent = '';
+    var due = computeDue(state.customers, state.sent, today);
+    $('#dueCount').textContent = due.length + '명';
+    var badge = $('#tabBadge');
+    badge.textContent = String(due.length);
+    badge.hidden = due.length === 0;
+
+    if (due.length === 0){
+      var empty = el('div', { 'class': 'empty' });
+      empty.appendChild(el('p', { 'class': 'empty-big' }, ['오늘 안부 보낼 분이 없어요']));
+      empty.appendChild(el('p', { 'class': 'empty-sub' }, ['손님이 산 날 3일 뒤에 여기에 떠요.']));
+      listBox.appendChild(empty);
+    }
+    for (var i = 0; i < due.length; i++) listBox.appendChild(buildDueCard(due[i]));
+
+    var doneWrap = $('#doneWrap');
+    var doneBox = $('#doneList');
+    doneBox.textContent = '';
+    var doneItems = [];
+    Object.keys(state.sent).forEach(function(k){
+      var ts = state.sent[k];
+      if (!ts) return;
+      var d = new Date(ts);
+      if (isNaN(d.getTime()) || ymd(d) !== today) return;
+      var cut = k.lastIndexOf(':');
+      if (cut < 0) return;
+      var id = k.slice(0, cut);
+      var cust = findCustomer(id);
+      if (!cust) return;
+      doneItems.push({ id: id, time: d.getTime(), cust: cust });
+    });
+    doneItems.sort(function(a, b){ return a.time - b.time; });
+    if (doneItems.length){
+      doneWrap.hidden = false;
+      $('#doneCount').textContent = '· ' + doneItems.length + '건';
+      doneItems.forEach(function(it){
+        var row = el('div', { 'class': 'done-row' });
+        var info = el('div', { 'class': 'done-info' });
+        info.appendChild(el('b', null, [it.cust.name + ' 님']));
+        info.appendChild(document.createTextNode(' · 안부 문자 '));
+        info.appendChild(el('span', { 'class': 'done-time' }, [timeHHMM(new Date(it.time))]));
+        var btn = el('button', { type: 'button', 'class': 'btn btn-soft btn-sm' }, ['되돌리기']);
+        btn.addEventListener('click', function(){ undoSent(it.id); });
+        row.appendChild(info);
+        row.appendChild(btn);
+        doneBox.appendChild(row);
+      });
+    } else {
+      doneWrap.hidden = true;
+    }
+  }
+
+  function ensureSeasonSel(){
+    var items = sortSeasonItems(state.seasonItems, new Date().getMonth() + 1);
+    var valid = false;
+    if (state.seasonSel === '__custom__') valid = true;
+    for (var i = 0; i < items.length; i++){
+      if (items[i].id === state.seasonSel) valid = true;
+    }
+    if (!valid) state.seasonSel = items.length ? items[0].id : '__custom__';
+  }
+
+  function renderSeasonSelect(){
+    var sel = $('#seasonSelect');
+    var month = new Date().getMonth() + 1;
+    var items = sortSeasonItems(state.seasonItems, month);
+    sel.textContent = '';
+    items.forEach(function(it){
+      sel.appendChild(el('option', { value: it.id }, [seasonOptionLabel(it, month)]));
+    });
+    sel.appendChild(el('option', { value: '__custom__' }, ['✏️ 다른 품목 직접 쓰기']));
+    sel.value = state.seasonSel;
+    $('#customSeason').hidden = state.seasonSel !== '__custom__';
+  }
+
+  function currentSeason(){
+    if (state.seasonSel === '__custom__'){
+      var nm = ($('#seasonCustomName').value || '').trim();
+      if (!nm) return null;
+      var when = ($('#seasonCustomWhen').value || '').trim();
+      return { id: '__custom__', name: nm, text: when || '제철', custom: true };
+    }
+    for (var i = 0; i < state.seasonItems.length; i++){
+      if (state.seasonItems[i].id === state.seasonSel) return state.seasonItems[i];
+    }
+    return null;
+  }
+
+  function buildSeasonCard(c, item){
+    var msg = buildSeasonMessage(c, item, state.tplSeason, shopInfo());
+    var card = el('article', { 'class': 'card send-card' });
+
+    var head = el('div', { 'class': 'send-head' });
+    head.appendChild(el('span', { 'class': 'cname' }, [c.name + ' 님']));
+    head.appendChild(el('span', { 'class': 'badge-consent' }, [consentBadgeText(c)]));
+    card.appendChild(head);
+    card.appendChild(el('div', { 'class': 'cphone' }, [formatPhone(c.phone)]));
+
+    card.appendChild(el('a', { 'class': 'btn btn-primary btn-send btn-block', 'href': smsHref(c.phone, msg, isIOSDevice()) }, ['문자 보내기']));
+
+    var row2 = el('div', { 'class': 'row2' });
+    var sentBtn = el('button', { type: 'button', 'class': 'btn btn-soft' }, ['보냈어요 ✓']);
+    sentBtn.addEventListener('click', function(){ markSeasonSent(c.id, item.name); });
+    var copyBtn = el('button', { type: 'button', 'class': 'btn btn-soft' }, ['문구 복사']);
+    copyBtn.addEventListener('click', function(){
+      if (legacyCopy(msg)) showToast('복사했어요!', '문자 앱에 길게 눌러 붙여넣어 보내시면 돼요.');
+      else openCopySheet(c.name + ' 님 · ' + formatPhone(c.phone) + ' · 제철 소식 (' + item.name + ' ' + seasonRangeText(item) + ')', msg);
+    });
+    row2.appendChild(sentBtn);
+    row2.appendChild(copyBtn);
+    card.appendChild(row2);
+    card.appendChild(msgDetails(msg));
+    return card;
+  }
+
+  function renderSeasonList(){
+    var now = new Date();
+    var ym = monthKeyOf(now);
+    var item = currentSeason();
+    var box = $('#seasonList');
+    var doneBox = $('#seasonDoneList');
+    var note = $('#seasonNote');
+    box.textContent = '';
+    doneBox.textContent = '';
+
+    if (!item){
+      var hint = el('div', { 'class': 'empty' });
+      hint.appendChild(el('p', { 'class': 'empty-big' }, ['품목 이름을 적어 주세요']));
+      hint.appendChild(el('p', { 'class': 'empty-sub' }, ['위 칸에 품목 이름을 적으면 보낼 손님이 여기에 나와요.']));
+      box.appendChild(hint);
+      $('#seasonCount').textContent = '0명';
+      $('#seasonDoneWrap').hidden = true;
+      note.textContent = '';
+      return;
+    }
+
+    var res = computeSeasonList(state.customers, state.seasonSents, item.name, ym);
+    $('#seasonCount').textContent = res.toSend.length + '명';
+
+    if (res.toSend.length === 0){
+      var empty = el('div', { 'class': 'empty' });
+      if (res.done.length === 0){
+        if (state.customers.length === 0){
+          empty.appendChild(el('p', { 'class': 'empty-big' }, ['아직 손님이 없어요']));
+          empty.appendChild(el('p', { 'class': 'empty-sub' }, ['1. 손님 적기에서 손님을 먼저 적어 주세요.']));
+        } else {
+          empty.appendChild(el('p', { 'class': 'empty-big' }, ['제철 소식 받기로 한 손님이 없어요']));
+          empty.appendChild(el('p', { 'class': 'empty-sub' }, ['손님을 적을 때 ‘제철 소식 받기’를 체크하면 여기에 나와요.']));
+        }
+      } else {
+        empty.appendChild(el('p', { 'class': 'empty-big' }, [item.name + ' 보낼 분을 다 보냈어요!']));
+        empty.appendChild(el('p', { 'class': 'empty-sub' }, ['이번 달 보낸 분은 아래에 있어요.']));
+      }
+      box.appendChild(empty);
+    }
+    res.toSend.forEach(function(row){ box.appendChild(buildSeasonCard(row.cust, item)); });
+
+    if (res.done.length){
+      $('#seasonDoneWrap').hidden = false;
+      $('#seasonDoneTitle').textContent = item.name + ' 이번 달 보낸 분 · ' + res.done.length + '명';
+      res.done.forEach(function(row){
+        var rowEl = el('div', { 'class': 'done-row' });
+        var info = el('div', { 'class': 'done-info' });
+        info.appendChild(el('b', null, [row.cust.name + ' 님']));
+        info.appendChild(document.createTextNode(' · '));
+        var d = new Date(row.ts);
+        info.appendChild(el('span', { 'class': 'done-time' }, [isNaN(d.getTime()) ? '' : (fmtMD(ymd(d)) + ' ' + timeHHMM(d))]));
+        var btn = el('button', { type: 'button', 'class': 'btn btn-soft btn-sm' }, ['되돌리기']);
+        btn.addEventListener('click', function(){ undoSeasonSent(row.cust.id, item.name); });
+        rowEl.appendChild(info);
+        rowEl.appendChild(btn);
+        doneBox.appendChild(rowEl);
+      });
+    } else {
+      $('#seasonDoneWrap').hidden = true;
+    }
+
+    var totalConsent = res.toSend.length + res.done.length;
+    note.textContent = totalConsent > 0 ? ('알림 받기로 한 분 ' + totalConsent + '명에게만 보내요.') : '';
+  }
+
+  function updateCsvLink(){
+    var a = $('#csvBtn');
+    try {
+      if (csvUrl) URL.revokeObjectURL(csvUrl);
+      var csv = buildCSV(state.customers, state.sent, state.seasonSents);
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      csvUrl = URL.createObjectURL(blob);
+      a.href = csvUrl;
+      a.download = '야채집_손님목록_' + todayStr().replace(/-/g, '') + '.csv';
+    } catch (e) {}
+  }
+
+  function seasonSentCount(custId){
+    var prefix = custId + ':';
+    var n = 0;
+    Object.keys(state.seasonSents).forEach(function(k){ if (k.indexOf(prefix) === 0) n++; });
+    return n;
+  }
+
+  function renderCustList(){
+    var box = $('#custList');
+    box.textContent = '';
+    $('#listCount').textContent = state.customers.length ? '· ' + state.customers.length + '명' : '';
+    var noConsent = state.customers.filter(function(c){ return !consentOf(c); }).length;
+    $('#custConsentNote').textContent = state.customers.length
+      ? ('제철 소식은 알림 동의한 분에게만 보내요. 미동의 ' + noConsent + '명은 제철 소식 목록에서 빠져 있어요. 옆의 알림 켜기·끄기로 바꿀 수 있어요.')
+      : '';
+    if (!state.customers.length){
+      box.appendChild(el('p', { 'class': 'hint' }, ['아직 손님이 없어요. 1. 손님 적기에서 손님을 적으면 여기에 차곡차곡 쌓여요.']));
+    }
+    state.customers.forEach(function(c){
+      if (state.pendingDeleteId === c.id){
+        var crow = el('div', { 'class': 'cust-row confirm-row' });
+        var cmain = el('div', { 'class': 'cust-main' });
+        cmain.appendChild(el('div', { 'class': 'cust-name' }, [c.name + ' 님을 지울까요?']));
+        cmain.appendChild(el('div', { 'class': 'cust-sub' }, ['지우면 되돌릴 수 없어요.']));
+        var cacts = el('div', { 'class': 'cust-actions' });
+        var yes = el('button', { type: 'button', 'class': 'btn btn-danger btn-sm' }, ['지우기']);
+        yes.addEventListener('click', function(){ deleteCustomer(c.id); });
+        var no = el('button', { type: 'button', 'class': 'btn btn-soft btn-sm' }, ['취소']);
+        no.addEventListener('click', function(){ state.pendingDeleteId = null; renderCustList(); });
+        cacts.appendChild(yes);
+        cacts.appendChild(no);
+        crow.appendChild(cmain);
+        crow.appendChild(cacts);
+        box.appendChild(crow);
+        return;
+      }
+      var row = el('div', { 'class': 'cust-row' });
+      var main = el('div', { 'class': 'cust-main' });
+      var nameLine = el('div', { 'class': 'cust-name' });
+      nameLine.appendChild(document.createTextNode(c.name + ' 님'));
+      if (c.sample || isSampleId(c.id)) nameLine.appendChild(el('span', { 'class': 'tag-sample' }, ['예시']));
+      main.appendChild(nameLine);
+      main.appendChild(el('div', { 'class': 'cust-sub' }, [formatPhone(c.phone) + ' · ' + fmtKoDate(c.buyDate) + ' 구매']));
+      var pills = el('div', { 'class': 'pills' });
+      if (consentOf(c)) pills.appendChild(el('span', { 'class': 'pill pill-done' }, [consentBadgeText(c)]));
+      else pills.appendChild(el('span', { 'class': 'pill pill-off' }, ['알림 미동의']));
+      if (state.sent[c.id + ':3']) pills.appendChild(el('span', { 'class': 'pill pill-done' }, ['3일 보냄']));
+      var sc = seasonSentCount(c.id);
+      if (sc > 0) pills.appendChild(el('span', { 'class': 'pill pill-done' }, ['제철 보냄 ' + sc + '건']));
+      main.appendChild(pills);
+
+      var acts = el('div', { 'class': 'cust-actions' });
+      var tgl = el('button', { type: 'button', 'class': 'btn btn-soft btn-sm' }, [consentOf(c) ? '알림 끄기' : '알림 켜기']);
+      tgl.addEventListener('click', function(){ toggleConsent(c.id); });
+      var edit = el('button', { type: 'button', 'class': 'btn btn-soft btn-sm' }, ['수정']);
+      edit.addEventListener('click', function(){ startEdit(c.id); });
+      var del = el('button', { type: 'button', 'class': 'btn btn-soft btn-sm' }, ['삭제']);
+      del.addEventListener('click', function(){ state.pendingDeleteId = c.id; renderCustList(); });
+      acts.appendChild(tgl);
+      acts.appendChild(edit);
+      acts.appendChild(del);
+      row.appendChild(main);
+      row.appendChild(acts);
+      box.appendChild(row);
+    });
+    updateCsvLink();
+  }
+
+  function seasonMonthSelect(selected, ariaLabel){
+    var sel = el('select', { 'class': 'tfield', 'aria-label': ariaLabel });
+    for (var m = 1; m <= 12; m++) sel.appendChild(el('option', { value: String(m) }, [m + '월']));
+    sel.value = String(selected);
+    return sel;
+  }
+
+  function renderSeasonAdmin(){
+    var box = $('#seasonAdminList');
+    box.textContent = '';
+    var month = new Date().getMonth() + 1;
+    var items = state.seasonItems.slice().sort(function(a, b){
+      return (Number(a.order) || 0) - (Number(b.order) || 0);
+    });
+    if (!items.length){
+      box.appendChild(el('p', { 'class': 'hint' }, ['제철 품목이 없어요. 아래에서 추가해 주세요.']));
+    }
+    items.forEach(function(it){
+      if (state.pendingSeasonDeleteId === it.id){
+        var crow = el('div', { 'class': 'season-row confirm-row' });
+        var cmain = el('div', { 'class': 'cust-main' });
+        cmain.appendChild(el('div', { 'class': 'cust-name' }, [it.name + ' 을(를) 지울까요?']));
+        var cacts = el('div', { 'class': 'cust-actions' });
+        var yes = el('button', { type: 'button', 'class': 'btn btn-danger btn-sm' }, ['지우기']);
+        yes.addEventListener('click', function(){ deleteSeasonItem(it.id); });
+        var no = el('button', { type: 'button', 'class': 'btn btn-soft btn-sm' }, ['취소']);
+        no.addEventListener('click', function(){ state.pendingSeasonDeleteId = null; renderSeasonAdmin(); });
+        cacts.appendChild(yes);
+        cacts.appendChild(no);
+        crow.appendChild(cmain);
+        crow.appendChild(cacts);
+        box.appendChild(crow);
+        return;
+      }
+      if (state.pendingSeasonEditId === it.id){
+        var erow = el('div', { 'class': 'season-row editing' });
+        var fields = el('div', { 'class': 'season-edit-fields' });
+        var nameIn = el('input', { 'class': 'tfield', type: 'text', 'aria-label': '품목 이름' });
+        nameIn.value = it.name;
+        var fromSel = seasonMonthSelect(it.from, '시작 월');
+        var toSel = seasonMonthSelect(it.to, '끝 월');
+        fields.appendChild(nameIn);
+        fields.appendChild(fromSel);
+        fields.appendChild(toSel);
+        erow.appendChild(fields);
+        var ebtns = el('div', { 'class': 'season-edit-btns' });
+        var saveB = el('button', { type: 'button', 'class': 'btn btn-primary btn-sm' }, ['저장']);
+        saveB.addEventListener('click', function(){
+          var nm = (nameIn.value || '').trim();
+          if (!nm){ showToast('품목 이름을 적어 주세요', ''); try { nameIn.focus(); } catch (e) {} return; }
+          var rec = { id: it.id, name: nm, from: Number(fromSel.value), to: Number(toSel.value), order: Number(it.order) || 0 };
+          localStorage.setItem(KEY.seasonItem + it.id, JSON.stringify(rec));
+          state.pendingSeasonEditId = null;
+          reload();
+          ensureSeasonSel();
+          renderAll();
+          showToast('고쳤어요', nm + ' (' + seasonRangeText(rec) + ')');
+        });
+        var cancelB = el('button', { type: 'button', 'class': 'btn btn-soft btn-sm' }, ['취소']);
+        cancelB.addEventListener('click', function(){ state.pendingSeasonEditId = null; renderSeasonAdmin(); });
+        ebtns.appendChild(saveB);
+        ebtns.appendChild(cancelB);
+        erow.appendChild(ebtns);
+        box.appendChild(erow);
+        return;
+      }
+      var row = el('div', { 'class': 'season-row' });
+      var main = el('div', { 'class': 'season-main' });
+      main.appendChild(el('span', { 'class': 'season-name' }, [seasonEmoji(it.name) + ' ' + it.name]));
+      main.appendChild(el('span', { 'class': 'season-when' }, [seasonRangeText(it)]));
+      if (isInSeason(it, month)) main.appendChild(el('span', { 'class': 'badge-now' }, ['지금 제철!']));
+      row.appendChild(main);
+      var acts = el('div', { 'class': 'cust-actions' });
+      var ed = el('button', { type: 'button', 'class': 'btn btn-soft btn-sm' }, ['수정']);
+      ed.addEventListener('click', function(){ state.pendingSeasonEditId = it.id; state.pendingSeasonDeleteId = null; renderSeasonAdmin(); });
+      var del = el('button', { type: 'button', 'class': 'btn btn-soft btn-sm' }, ['삭제']);
+      del.addEventListener('click', function(){ state.pendingSeasonDeleteId = it.id; state.pendingSeasonEditId = null; renderSeasonAdmin(); });
+      acts.appendChild(ed);
+      acts.appendChild(del);
+      row.appendChild(acts);
+      box.appendChild(row);
+    });
+  }
+
+  function hasSamples(){
+    for (var i = 0; i < state.customers.length; i++){
+      if (isSampleId(state.customers[i].id)) return true;
+    }
+    return false;
+  }
+
+  function renderSampleUi(){
+    var has = hasSamples();
+    $('#clearSamplesBtn').hidden = !has;
+    var note = $('#sampleNote');
+    if (has){
+      var n = state.customers.filter(function(c){ return isSampleId(c.id) || c.sample; }).length;
+      note.textContent = '지금 예시 손님 ' + n + '명이 들어 있어요. 실제 손님을 적기 전에 ⚙️ 자세한 설정의 ‘예시 손님 지우기’를 눌러 주세요.';
+      note.hidden = false;
+    } else {
+      note.textContent = '';
+      note.hidden = true;
+    }
+  }
+
+  function renderSend(){
+    renderDue();
+    renderSeasonSelect();
+    renderSeasonList();
+    $('#askPreview').textContent = buildAskMessage(shopInfo());
+  }
+
+  function renderAll(){
+    $('#todayLabel').textContent = koDateLabel(new Date());
+    renderTabs();
+    renderTestBanner();
+    renderSend();
+    renderCustList();
+    renderSeasonAdmin();
+    renderSampleUi();
+  }
+
+  /* ---- actions ---- */
+
+  function markThanksSent(id){
+    localStorage.setItem(KEY.sent + id + ':3', new Date().toISOString());
+    reload();
+    renderDue();
+    renderCustList();
+    showToast('보냈어요!', '아래 오늘 보낸 안부로 내려갔어요. 잘못 눌렀으면 되돌릴 수 있어요.');
+  }
+
+  function undoSent(id){
+    localStorage.removeItem(KEY.sent + id + ':3');
+    reload();
+    renderDue();
+    renderCustList();
+    showToast('되돌렸어요', '다시 오늘 안부 보낼 분에 떴어요.');
+  }
+
+  function markSeasonSent(custId, itemName){
+    var ym = monthKeyOf(new Date());
+    localStorage.setItem(KEY.seasonSent + seasonSentKey(custId, itemName, ym), new Date().toISOString());
+    reload();
+    renderSeasonList();
+    renderCustList();
+    showToast('보냈어요!', '아래 이번 달 보낸 분으로 내려갔어요. 잘못 눌렀으면 되돌릴 수 있어요.');
+  }
+
+  function undoSeasonSent(custId, itemName){
+    var ym = monthKeyOf(new Date());
+    localStorage.removeItem(KEY.seasonSent + seasonSentKey(custId, itemName, ym));
+    reload();
+    renderSeasonList();
+    renderCustList();
+    showToast('되돌렸어요', '다시 보낼 목록에 떴어요.');
+  }
+
+  function toggleConsent(id){
+    var c = findCustomer(id);
+    if (!c) return;
+    var rec = { id: c.id, name: c.name, phone: c.phone, buyDate: c.buyDate, consent: !consentOf(c), consentDate: '' };
+    if (rec.consent) rec.consentDate = todayStr();
+    if (c.sample || isSampleId(c.id)) rec.sample = true;
+    localStorage.setItem(KEY.cust + id, JSON.stringify(rec));
+    reload();
+    renderAll();
+    showToast(rec.consent ? '알림 받기로 바꿨어요' : '알림을 껐어요', rec.consent ? '제철 소식 보내기 목록에 나와요.' : '제철 소식 보내기 목록에서 빠져요.');
+  }
+
+  function deleteCustomer(id){
+    localStorage.removeItem(KEY.cust + id);
+    localStorage.removeItem(KEY.sent + id + ':3');
+    var ks = [];
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf(KEY.seasonSent + id + ':') === 0) ks.push(k);
+    }
+    ks.forEach(function(k){ localStorage.removeItem(k); });
+    state.pendingDeleteId = null;
+    var wasEditing = (state.editingId === id);
+    if (wasEditing) resetEditLabels();
+    reload();
+    if (wasEditing) resetFormFields();
+    renderAll();
+    showToast('지웠어요', '손님 한 분을 목록에서 지웠어요.');
+  }
+
+  function deleteSeasonItem(id){
+    localStorage.removeItem(KEY.seasonItem + id);
+    state.pendingSeasonDeleteId = null;
+    if (state.pendingSeasonEditId === id) state.pendingSeasonEditId = null;
+    reload();
+    ensureSeasonSel();
+    renderAll();
+    showToast('지웠어요', '제철 품목 한 가지를 지웠어요.');
+  }
+
+  function clearSamples(){
+    var keys = [];
+    var i, k;
+    for (i = 0; i < localStorage.length; i++){
+      k = localStorage.key(i);
+      if (k && k.indexOf(KEY.cust + 'sample-') === 0) keys.push(k);
+    }
+    for (i = 0; i < localStorage.length; i++){
+      k = localStorage.key(i);
+      if (k && k.indexOf(KEY.sent) === 0){
+        var rest = k.slice(KEY.sent.length);
+        var cut = rest.lastIndexOf(':');
+        var id = cut >= 0 ? rest.slice(0, cut) : rest;
+        if (isSampleId(id)) keys.push(k);
+      } else if (k && k.indexOf(KEY.seasonSent) === 0){
+        var srest = k.slice(KEY.seasonSent.length);
+        var scut = srest.indexOf(':');
+        var sid = scut >= 0 ? srest.slice(0, scut) : srest;
+        if (isSampleId(sid)) keys.push(k);
+      }
+    }
+    for (i = 0; i < keys.length; i++) localStorage.removeItem(keys[i]);
+    state.pendingDeleteId = null;
+    var wasEditingSample = state.editingId && isSampleId(state.editingId);
+    if (wasEditingSample) resetEditLabels();
+    reload();
+    if (wasEditingSample) resetFormFields();
+    renderAll();
+    showToast('예시 손님을 지웠어요', '이제 실제로 오신 손님을 적어 주세요.');
+  }
+
+  function resetEditLabels(){
+    state.editingId = null;
+    $('#saveBtn').textContent = '저장하기';
+    $('#editBanner').hidden = true;
+  }
+
+  function showFormError(msg, focusSel){
+    var e = $('#formError');
+    e.textContent = msg;
+    e.hidden = false;
+    if (focusSel){
+      try { $(focusSel).focus(); } catch (err) {}
+    }
+  }
+
+  function hideFormError(){
+    var e = $('#formError');
+    e.hidden = true;
+    e.textContent = '';
+  }
+
+  function syncConsentUi(){
+    var cb = $('#fConsent');
+    var box = $('#consentToggle');
+    if (box) box.classList.toggle('on', !!cb.checked);
+  }
+
+  function resetFormFields(){
+    $('#fName').value = '';
+    $('#fPhone').value = '';
+    $('#fConsent').checked = false;
+    syncConsentUi();
+    hideFormError();
+  }
+
+  function startEdit(id){
+    var c = findCustomer(id);
+    if (!c) return;
+    state.editingId = id;
+    state.pendingDeleteId = null;
+    $('#fName').value = c.name || '';
+    $('#fPhone').value = formatPhone(c.phone || '');
+    $('#fConsent').checked = consentOf(c);
+    syncConsentUi();
+    hideFormError();
+    $('#saveBtn').textContent = '수정 저장하기';
+    $('#editBanner').hidden = false;
+    $('#editBannerName').textContent = c.name + ' 님';
+    state.tab = 'add';
+    try { sessionStorage.setItem('veggie:tab', 'add'); } catch (e) {}
+    renderTabs();
+    renderCustList();
+    try { window.scrollTo(0, 0); } catch (e2) {}
+    try { $('#fName').focus({ preventScroll: true }); } catch (e3) { try { $('#fName').focus(); } catch (e4) {} }
+  }
+
+  function cancelEdit(){
+    resetEditLabels();
+    resetFormFields();
+    renderCustList();
+  }
+
+  function handleSubmit(e){
+    if (e && e.preventDefault) e.preventDefault();
+    var name = $('#fName').value.trim();
+    var digits = phoneDigits($('#fPhone').value);
+    if (!name){ showFormError('이름을 적어 주세요.', '#fName'); return; }
+    if (!isValidPhone(digits)){ showFormError('전화번호를 다시 확인해 주세요. (예: 010-1234-5678)', '#fPhone'); return; }
+    hideFormError();
+
+    var consent = !!$('#fConsent').checked;
+    var today = todayStr();
+    var isEdit = !!state.editingId;
+    var id = isEdit ? state.editingId : ('c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    var prev = isEdit ? findCustomer(id) : null;
+    var buyDate = (prev && isYmd(prev.buyDate)) ? prev.buyDate : today;
+    var consentDate = '';
+    if (consent){
+      consentDate = (prev && consentOf(prev) && prev.consentDate) ? prev.consentDate : today;
+    }
+    var rec = { id: id, name: name, phone: formatPhone(digits), buyDate: buyDate, consent: consent, consentDate: consentDate };
+    if (isSampleId(id)) rec.sample = true;
+    localStorage.setItem(KEY.cust + id, JSON.stringify(rec));
+
+    reload();
+    resetEditLabels();
+    resetFormFields();
+    renderAll();
+    if (isEdit){
+      showToast('수정했어요!', name + ' 님 정보를 고쳤어요.');
+    } else {
+      var t3 = fmtMD(addDays(buyDate, 3));
+      var sub = t3 + '에 안부 문자를 보내요.';
+      if (consent) sub += ' 제철 소식도 보내 드려요.';
+      showToast('저장했어요!', sub);
+    }
+  }
+
+  function autoGrow(ta){
+    if (!ta) return;
+    try {
+      ta.style.height = 'auto';
+      ta.style.height = Math.max(112, ta.scrollHeight + 6) + 'px';
+    } catch (e) {}
+  }
+
+  function autoGrowAll(){
+    autoGrow($('#sTpl3'));
+    autoGrow($('#sTplSeason'));
+  }
+
+  function fillSettingsInputs(){
+    $('#sShop').value = state.shop || DEFAULT_SHOP;
+    $('#sPhone').value = state.phone || DEFAULT_PHONE;
+    $('#sOptout').value = state.optout || DEFAULT_OPTOUT;
+    $('#sBlog').value = state.blog || DEFAULT_BLOG;
+    $('#sAddress').value = state.address || DEFAULT_ADDRESS;
+    $('#sMap').value = state.mapLink || DEFAULT_MAP;
+    $('#sTpl3').value = state.tpl3 || DEFAULT_TPL3;
+    $('#sTplSeason').value = state.tplSeason || DEFAULT_TPL_SEASON;
+    $('#askPreview').textContent = buildAskMessage(shopInfo());
+    autoGrowAll();
+  }
+
+  function fillSeasonSelects(){
+    var cur = new Date().getMonth() + 1;
+    ['#sAddFrom', '#sAddTo'].forEach(function(sel){
+      var node = $(sel);
+      node.textContent = '';
+      for (var m = 1; m <= 12; m++) node.appendChild(el('option', { value: String(m) }, [m + '월']));
+      node.value = String(cur);
+    });
+  }
+
+  function bindEvents(){
+    $('#tabAdd').addEventListener('click', function(){ showTab('add'); });
+    $('#tabSend').addEventListener('click', function(){ showTab('send'); });
+
+    $('#addForm').addEventListener('submit', handleSubmit);
+    $('#fPhone').addEventListener('input', function(){
+      var field = this;
+      var formatted = formatPhone(field.value);
+      if (field.value !== formatted){
+        field.value = formatted;
+        try { field.setSelectionRange(formatted.length, formatted.length); } catch (e) {}
+      }
+      hideFormError();
+    });
+    $('#fName').addEventListener('input', hideFormError);
+    $('#fConsent').addEventListener('change', syncConsentUi);
+    $('#cancelEditBtn').addEventListener('click', cancelEdit);
+
+    var clearBtns = document.querySelectorAll('.js-clear-samples');
+    for (var i = 0; i < clearBtns.length; i++){
+      clearBtns[i].addEventListener('click', clearSamples);
+    }
+
+    function bindInfoField(sel, key, prop, fallback){
+      var input = $(sel);
+      input.addEventListener('input', function(){
+        var v = this.value;
+        if (v.trim() === '') localStorage.removeItem(key);
+        else localStorage.setItem(key, v);
+        state[prop] = (v.trim() === '') ? '' : v;
+        renderSend();
+      });
+      input.addEventListener('change', function(){
+        if (this.value.trim() === ''){
+          this.value = fallback;
+          localStorage.removeItem(key);
+          state[prop] = '';
+          renderSend();
+        }
+      });
+    }
+    bindInfoField('#sShop', KEY.shop, 'shop', DEFAULT_SHOP);
+    bindInfoField('#sPhone', KEY.phone, 'phone', DEFAULT_PHONE);
+    bindInfoField('#sOptout', KEY.optout, 'optout', DEFAULT_OPTOUT);
+    bindInfoField('#sBlog', KEY.blog, 'blog', DEFAULT_BLOG);
+    bindInfoField('#sAddress', KEY.address, 'address', DEFAULT_ADDRESS);
+    bindInfoField('#sMap', KEY.map, 'mapLink', DEFAULT_MAP);
+
+    $('#sTpl3').addEventListener('input', function(){
+      var v = this.value;
+      if (v.trim() === '') localStorage.removeItem(KEY.tpl3);
+      else localStorage.setItem(KEY.tpl3, v);
+      state.tpl3 = v;
+      autoGrow(this);
+      renderDue();
+    });
+    $('#sTpl3').addEventListener('change', function(){
+      if (this.value.trim() === ''){ this.value = DEFAULT_TPL3; localStorage.removeItem(KEY.tpl3); state.tpl3 = ''; autoGrow(this); renderDue(); }
+    });
+    $('#sTplSeason').addEventListener('input', function(){
+      var v = this.value;
+      if (v.trim() === '') localStorage.removeItem(KEY.tplSeason);
+      else localStorage.setItem(KEY.tplSeason, v);
+      state.tplSeason = v;
+      autoGrow(this);
+      renderSeasonList();
+    });
+    $('#sTplSeason').addEventListener('change', function(){
+      if (this.value.trim() === ''){ this.value = DEFAULT_TPL_SEASON; localStorage.removeItem(KEY.tplSeason); state.tplSeason = ''; autoGrow(this); renderSeasonList(); }
+    });
+    $('#resetTpl').addEventListener('click', function(){
+      localStorage.removeItem(KEY.tpl3);
+      localStorage.removeItem(KEY.tplSeason);
+      state.tpl3 = '';
+      state.tplSeason = '';
+      $('#sTpl3').value = DEFAULT_TPL3;
+      $('#sTplSeason').value = DEFAULT_TPL_SEASON;
+      autoGrowAll();
+      renderSend();
+      showToast('기본 문구로 되돌렸어요', '처음에 들어 있던 문구로 바꿨어요.');
+    });
+
+    $('#copyAskBtn').addEventListener('click', function(){
+      var msg = buildAskMessage(shopInfo());
+      if (legacyCopy(msg)) showToast('복사했어요!', '손님께 문자로 보내 보세요.');
+      else openCopySheet('알림 신청 안내 문구', msg);
+    });
+
+    $('#seasonSelect').addEventListener('change', function(){
+      state.seasonSel = this.value;
+      try { sessionStorage.setItem('veggie:seasonSel', state.seasonSel); } catch (e) {}
+      $('#customSeason').hidden = state.seasonSel !== '__custom__';
+      renderSeasonList();
+    });
+    $('#seasonCustomName').addEventListener('input', renderSeasonList);
+    $('#seasonCustomWhen').addEventListener('input', renderSeasonList);
+
+    $('#seasonAddForm').addEventListener('submit', function(e){
+      if (e && e.preventDefault) e.preventDefault();
+      var nm = ($('#sAddName').value || '').trim();
+      if (!nm){ showToast('품목 이름을 적어 주세요', ''); try { $('#sAddName').focus(); } catch (err) {} return; }
+      var maxOrder = 0;
+      state.seasonItems.forEach(function(it){ if ((Number(it.order) || 0) > maxOrder) maxOrder = Number(it.order) || 0; });
+      var id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      var rec = { id: id, name: nm, from: Number($('#sAddFrom').value), to: Number($('#sAddTo').value), order: maxOrder + 1 };
+      localStorage.setItem(KEY.seasonItem + id, JSON.stringify(rec));
+      $('#sAddName').value = '';
+      reload();
+      ensureSeasonSel();
+      renderAll();
+      showToast('제철 품목을 추가했어요', nm + ' (' + seasonRangeText(rec) + ')');
+    });
+
+    $('#resetSeason').addEventListener('click', function(){
+      var btn = $('#resetSeason');
+      if (!state.resetSeasonArmed){
+        state.resetSeasonArmed = true;
+        btn.textContent = '한 번 더 누르면 기본 품목으로 되돌려요';
+        btn.classList.add('btn-danger');
+        if (resetSeasonTimer) clearTimeout(resetSeasonTimer);
+        resetSeasonTimer = setTimeout(function(){
+          state.resetSeasonArmed = false;
+          btn.textContent = '기본 제철 품목으로 되돌리기';
+          btn.classList.remove('btn-danger');
+        }, 4000);
+        return;
+      }
+      state.resetSeasonArmed = false;
+      if (resetSeasonTimer) clearTimeout(resetSeasonTimer);
+      btn.textContent = '기본 제철 품목으로 되돌리기';
+      btn.classList.remove('btn-danger');
+      var ks = [];
+      for (var j = 0; j < localStorage.length; j++){
+        var k = localStorage.key(j);
+        if (k && k.indexOf(KEY.seasonItem) === 0) ks.push(k);
+      }
+      ks.forEach(function(k2){ localStorage.removeItem(k2); });
+      localStorage.removeItem(KEY.seasonSeeded);
+      seedSeasonIfNeeded();
+      reload();
+      state.seasonSel = '';
+      state.pendingSeasonEditId = null;
+      state.pendingSeasonDeleteId = null;
+      ensureSeasonSel();
+      renderAll();
+      showToast('기본 품목으로 되돌렸어요', '처음 들어 있던 제철 품목 11가지로 바꿨어요.');
+    });
+
+    $('#printBtn').addEventListener('click', function(){
+      try { window.print(); } catch (e) {}
+    });
+
+    $('#sheetClose').addEventListener('click', closeCopySheet);
+    $('#sheetSelectAll').addEventListener('click', function(){
+      var ta = $('#sheetText');
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    });
+    $('#copySheet').addEventListener('click', function(e){
+      if (e.target === this) closeCopySheet();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !$('#copySheet').hidden) closeCopySheet();
+    });
+
+    var settingsEl = $('#settings');
+    var wasOpen = false;
+    var wasTab = 'send';
+    settingsEl.addEventListener('toggle', function(){
+      if (settingsEl.open) autoGrowAll();
+    });
+    window.addEventListener('beforeprint', function(){
+      wasOpen = settingsEl.open;
+      wasTab = state.tab;
+      settingsEl.open = true;
+      $('#panelAdd').hidden = false;
+      $('#panelSend').hidden = false;
+    });
+    window.addEventListener('afterprint', function(){
+      settingsEl.open = wasOpen;
+      state.tab = wasTab;
+      renderTabs();
+    });
+  }
+
+  function initHeroFallback(){
+    var hero = $('#hero');
+    var img = $('#heroImg');
+    if (!hero || !img) return;
+    var markMissing = function(){ hero.className = 'hero no-img'; };
+    if (img.complete && img.naturalWidth === 0) markMissing();
+    img.addEventListener('error', markMissing);
+  }
+
+  function init(){
+    applyTestMode();
+    seedIfNeeded();
+    seedSeasonIfNeeded();
+    reload();
+    fillSettingsInputs();
+    fillSeasonSelects();
+    initHeroFallback();
+
+    var savedTab = '';
+    try { savedTab = sessionStorage.getItem('veggie:tab') || ''; } catch (e) {}
+    if (savedTab === 'add' || savedTab === 'send') state.tab = savedTab;
+    else state.tab = computeDue(state.customers, state.sent, todayStr()).length > 0 ? 'send' : 'add';
+    if (TEST && !TEST.ask) state.tab = 'send';
+
+    var savedSel = '';
+    try { savedSel = sessionStorage.getItem('veggie:seasonSel') || ''; } catch (e2) {}
+    state.seasonSel = savedSel;
+    ensureSeasonSel();
+
+    bindEvents();
+    renderAll();
+  }
+
+  init();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
