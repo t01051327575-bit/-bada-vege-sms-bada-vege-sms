@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130E" media="(prefers-color-scheme: dark)">
 <title>야채집 문자 도우미</title>
-<meta name="description" content="제주특산물&amp;산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
+<meta name="description" content="제주특산물·산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
 <link rel="canonical" href="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="야채집 문자 도우미">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="야채집 문자 도우미">
-<meta property="og:description" content="제주특산물&amp;산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
+<meta property="og:description" content="제주특산물·산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
 <meta property="og:url" content="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/">
 <meta property="og:image" content="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <meta property="og:image:alt" content="제주 바다가아름다운 마을에서 보내는 신선한 채소 상자">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="야채집 문자 도우미">
-<meta name="twitter:description" content="제주특산물&amp;산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
+<meta name="twitter:description" content="제주특산물·산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/og-image.jpg">
 <style>
 :root{
@@ -294,7 +294,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     <img id="heroImg" class="hero-img" src="cover.jpg" alt="제주 바다가아름다운 마을에서 보내는 신선한 채소 상자">
     <div class="hero-cap">
       <p class="hero-name">바다가아름다운 마을</p>
-      <p class="hero-sub">제주특산물&amp;산야초 · 전국택배 가능</p>
+      <p class="hero-sub">제주특산물·산야초 · 전국택배 가능</p>
     </div>
   </section>
 
@@ -415,7 +415,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
         <textarea class="tarea" id="sTpl3" rows="4" aria-label="3일 안부 문자 문구"></textarea>
         <label class="lbl-sm" for="sTplSeason" style="margin-top:14px;display:block;">제철 소식 문자 문구</label>
         <textarea class="tarea" id="sTplSeason" rows="6" aria-label="제철 소식 문자 문구"></textarea>
-        <p class="hint">바꿔 쓸 수 있는 말: <b>{이름}</b> <b>{품목}</b> <b>{출하시기}</b> <b>{가게}</b> <b>{연락처}</b> <b>{블로그}</b> <b>{수신거부}</b> <b>{주소}</b> <b>{길안내}</b></p>
+        <p class="hint">바꿔 쓸 수 있는 말: <b>{이름}</b> <b>{품목}</b> <b>{출하시기}</b> <b>{가게}</b> <b>{연락처}</b> <b>{블로그}</b> <b>{레시피}</b> <b>{수신거부}</b> <b>{주소}</b> <b>{길안내}</b></p>
         <button id="resetTpl" type="button" class="btn btn-soft btn-sm">기본 문구로 되돌리기</button>
       </div>
 
@@ -435,13 +435,16 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
         <label class="field-sm"><span class="lbl-sm">블로그 주소</span>
           <input class="tfield" id="sBlog" type="url" inputmode="url">
         </label>
+        <label class="field-sm"><span class="lbl-sm">요리법 글 링크 (제철 소식 문자에 들어가요)</span>
+          <input class="tfield" id="sRecipe" type="url" inputmode="url">
+        </label>
         <label class="field-sm"><span class="lbl-sm">가게 주소 (참고)</span>
           <input class="tfield" id="sAddress" type="text">
         </label>
         <label class="field-sm"><span class="lbl-sm">길안내 링크 (참고)</span>
           <input class="tfield" id="sMap" type="url" inputmode="url">
         </label>
-        <p class="hint">문자 문구의 {가게} {연락처} {블로그} {수신거부} 자리에 들어가요. 비워 두면 지금 적힌 기본값으로 나가요.<br>가게 주소·길안내는 참고용 보관이고, 문자에 넣고 싶을 때만 {주소}, {길안내}를 쓰시면 돼요.</p>
+        <p class="hint">문자 문구의 {가게} {연락처} {블로그} {레시피} {수신거부} 자리에 들어가요. 비워 두면 지금 적힌 기본값으로 나가요.<br>가게 주소·길안내는 참고용 보관이고, 문자에 넣고 싶을 때만 {주소}, {길안내}를 쓰시면 돼요.</p>
       </div>
 
       <div class="set-block no-print">
@@ -484,34 +487,55 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
 
   /*__PURE_START__*/
   var KEY = {
-    shop:'veggie:shop', phone:'veggie:phone', blog:'veggie:blog', optout:'veggie:optout',
+    shop:'veggie:shop', phone:'veggie:phone', blog:'veggie:blog', optout:'veggie:optout', recipe:'veggie:recipe',
     address:'veggie:address', map:'veggie:map', tpl3:'veggie:tpl3', tplSeason:'veggie:tplSeason',
     cust:'veggie:cust:', sent:'veggie:sent:', seasonSent:'veggie:seasonSent:',
     seasonItem:'veggie:seasonItem:', seeded:'veggie:seeded', seasonSeeded:'veggie:seasonSeeded'
   };
-  var VEGGIE_EMOJI = {'감귤':'🍊', '청귤':'🍊', '콜라비':'🥬', '비트':'🥬', '초당옥수수':'🌽', '채소꾸러미':'🧺', '꼬깔양배추':'🥬', '방울양배추':'🥬', '미니단호박':'🎃', '겨울당근':'🥕', '겨울감자':'🥔'};
+  var VEGGIE_EMOJI = {'감귤':'🍊', '청귤':'🍊', '한라봉':'🍊', '레드향':'🍊', '한라봉·레드향':'🍊', '콜라비':'🥬', '비트':'🥬', '브로콜리':'🥦', '초당옥수수':'🌽', '채소꾸러미':'🧺', '오색채소 꾸러미':'🧺', '꼬깔양배추':'🥬', '방울양배추':'🥬', '미니단호박':'🎃', '미니밤호박':'🎃', '겨울당근':'🥕', '겨울감자':'🥔', '햇양파':'🧅'};
   var DEFAULT_EMOJI = '🥬';
   var DEFAULT_SEASON = [
-    { id:'s-1', name:'미니단호박', from:6, to:9, order:1 },
-    { id:'s-2', name:'초당옥수수', from:6, to:8, order:2 },
-    { id:'s-3', name:'청귤', from:8, to:9, order:3 },
-    { id:'s-4', name:'감귤', from:11, to:2, order:4 },
-    { id:'s-5', name:'콜라비', from:11, to:3, order:5 },
-    { id:'s-6', name:'비트', from:10, to:3, order:6 },
-    { id:'s-7', name:'겨울당근', from:12, to:3, order:7 },
-    { id:'s-8', name:'겨울감자', from:12, to:3, order:8 },
-    { id:'s-9', name:'꼬깔양배추', from:11, to:4, order:9 },
-    { id:'s-10', name:'방울양배추', from:11, to:3, order:10 },
-    { id:'s-11', name:'채소꾸러미', from:1, to:12, order:11 }
+    { id:'s-1', name:'감귤', from:10, to:2, order:1 },
+    { id:'s-2', name:'한라봉·레드향', from:1, to:2, order:2 },
+    { id:'s-3', name:'겨울 오색채소 꾸러미', from:12, to:2, order:3 },
+    { id:'s-4', name:'꼬깔양배추', from:11, to:4, order:4 },
+    { id:'s-5', name:'브로콜리', from:11, to:3, order:5 },
+    { id:'s-6', name:'콜라비', from:11, to:3, order:6 },
+    { id:'s-7', name:'비트', from:10, to:3, order:7 },
+    { id:'s-8', name:'겨울당근', from:12, to:3, order:8 },
+    { id:'s-9', name:'방울양배추', from:11, to:3, order:9 },
+    { id:'s-10', name:'겨울감자', from:12, to:3, order:10 },
+    { id:'s-11', name:'햇양파', from:4, to:4, order:11 },
+    { id:'s-12', name:'초당옥수수', from:6, to:6, order:12 },
+    { id:'s-13', name:'미니밤호박', from:6, to:7, order:13 },
+    { id:'s-14', name:'청귤', from:8, to:9, order:14 },
+    { id:'s-15', name:'채소꾸러미', from:1, to:12, order:15 }
   ];
-  var DEFAULT_SHOP = '제주특산물&산야초 · 바다가아름다운 마을';
+  /* 예전 기본값(구버전 localStorage에 남아 있을 수 있음) — 마이그레이션에만 쓴다. */
+  var OLD_DEFAULT_SEASON_V1 = [
+    { id:'s-1', name:'미니단호박', from:6, to:9 },
+    { id:'s-2', name:'초당옥수수', from:6, to:8 },
+    { id:'s-3', name:'청귤', from:8, to:9 },
+    { id:'s-4', name:'감귤', from:11, to:2 },
+    { id:'s-5', name:'콜라비', from:11, to:3 },
+    { id:'s-6', name:'비트', from:10, to:3 },
+    { id:'s-7', name:'겨울당근', from:12, to:3 },
+    { id:'s-8', name:'겨울감자', from:12, to:3 },
+    { id:'s-9', name:'꼬깔양배추', from:11, to:4 },
+    { id:'s-10', name:'방울양배추', from:11, to:3 },
+    { id:'s-11', name:'채소꾸러미', from:1, to:12 }
+  ];
+  var DEFAULT_SHOP = '제주특산물·산야초 · 바다가아름다운 마을';
+  var OLD_DEFAULT_SHOP_V1 = '제주특산물\u0026산야초 · 바다가아름다운 마을';
   var DEFAULT_PHONE = '010-9701-8393';
   var DEFAULT_BLOG = 'https://m.blog.naver.com/jindokae2000';
+  var DEFAULT_RECIPE = 'https://m.blog.naver.com/jindokae2000/224488943105';
   var DEFAULT_OPTOUT = '080-424-0100';
   var DEFAULT_ADDRESS = '제주 제주시 한경면 판포동2길 29';
   var DEFAULT_MAP = 'https://sm.ok114.kr/map/go/3DD9';
   var DEFAULT_TPL3 = '{이름}님, {가게}입니다. 주문하신 채소는 잘 받으셨나요? 신선하게 드시고, 궁금한 점 있으시면 언제든 {연락처}으로 연락 주세요. 늘 건강하세요!';
-  var DEFAULT_TPL_SEASON = '(광고) {가게}\n{이름}님, 기다리시던 제철 {품목}({출하시기}) 출하 시작했어요!\n신선한 제철 채소 사진과 소식은 블로그에서 바로 보실 수 있어요. 전국택배 가능합니다.\n블로그: {블로그}\n문의: {연락처}\n무료수신거부 {수신거부}';
+  var DEFAULT_TPL_SEASON = '(광고) {가게}\n{이름}님, 기다리시던 제철 {품목}({출하시기}) 출하 시작했어요!\n신선한 제철 채소 사진과 소식은 블로그에서 바로 보실 수 있어요. 전국택배 가능합니다.\n요리법 글: {레시피}\n블로그: {블로그}\n문의: {연락처}\n무료수신거부 {수신거부}';
+  var OLD_DEFAULT_TPL_SEASON_V1 = '(광고) {가게}\n{이름}님, 기다리시던 제철 {품목}({출하시기}) 출하 시작했어요!\n신선한 제철 채소 사진과 소식은 블로그에서 바로 보실 수 있어요. 전국택배 가능합니다.\n블로그: {블로그}\n문의: {연락처}\n무료수신거부 {수신거부}';
 
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
 
@@ -667,6 +691,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       '가게': pick(info.shop, DEFAULT_SHOP),
       '연락처': pick(info.phone, DEFAULT_PHONE),
       '블로그': pick(info.blog, DEFAULT_BLOG),
+      '레시피': pick(info.recipe, DEFAULT_RECIPE),
       '수신거부': pick(info.optout, DEFAULT_OPTOUT),
       '주소': pick(info.address, DEFAULT_ADDRESS),
       '길안내': pick(info.map, DEFAULT_MAP)
@@ -674,14 +699,14 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
   }
 
   function fillTemplate(tpl, map){
-    return String(tpl).replace(/\{(이름|품목|출하시기|가게|연락처|블로그|수신거부|주소|길안내)\}/g, function(m, k){
+    return String(tpl).replace(/\{(이름|품목|출하시기|가게|연락처|블로그|레시피|수신거부|주소|길안내)\}/g, function(m, k){
       return map[k] != null ? map[k] : m;
     });
   }
 
   function buildThanksMessage(cust, tpl, info){
     var template = (tpl && String(tpl).trim()) ? String(tpl) : DEFAULT_TPL3;
-    return fillTemplate(template, baseVars(cust, info));
+    return safeSmsBody(fillTemplate(template, baseVars(cust, info)));
   }
 
   function buildSeasonMessage(cust, item, tpl, info){
@@ -689,12 +714,12 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     var map = baseVars(cust, info);
     map['품목'] = (item && item.name) || '';
     map['출하시기'] = item ? seasonRangeText(item) : '';
-    return fillTemplate(template, map);
+    return safeSmsBody(fillTemplate(template, map));
   }
 
   function buildAskMessage(info){
     var shop = pick(info && info.shop, DEFAULT_SHOP);
-    return '안녕하세요, ' + shop + '입니다. 감귤·단호박 등 제철 채소 출하 소식을 문자로 받고 싶으시면 이 문자에 \'네\'라고 답장해 주세요!';
+    return safeSmsBody('안녕하세요, ' + shop + '입니다. 감귤·단호박 등 제철 채소 출하 소식을 문자로 받고 싶으시면 이 문자에 \'네\'라고 답장해 주세요!');
   }
 
   function computeDue(customers, sentMap, today){
@@ -772,9 +797,18 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     return '\uFEFF' + lines.join('\r\n');
   }
 
+  /* 삼성 메시지 등 일부 안드로이드 문자 앱은 sms: URI의 body 안에 '&'가 있으면
+     그 뒤를 다른 파라미터로 보고 통째로 잘라 버린다(실기기 확인). 본문의 '&'는 보내기 전에 안전한 글자로 바꾼다. */
+  function safeSmsBody(message){
+    var s = String(message == null ? '' : message);
+    s = s.replace(/[ \t]+&[ \t]+/g, ' 및 ');
+    s = s.replace(/&/g, '·');
+    return s;
+  }
+
   function smsHref(phone, message, isIOS){
     var digits = phoneDigits(phone);
-    var body = encodeURIComponent(String(message == null ? '' : message));
+    var body = encodeURIComponent(safeSmsBody(message));
     return 'sms:' + digits + (isIOS ? '&body=' : '?body=') + body;
   }
   /*__PURE_END__*/
@@ -874,6 +908,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     mapLink: '',
     tpl3: '',
     tplSeason: '',
+    recipe: '',
     customers: [],
     sent: {},
     seasonSents: {},
@@ -921,6 +956,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     var shop = localStorage.getItem(KEY.shop) || '';
     var phone = localStorage.getItem(KEY.phone) || '';
     var blog = localStorage.getItem(KEY.blog) || '';
+    var recipe = localStorage.getItem(KEY.recipe) || '';
     var optout = localStorage.getItem(KEY.optout) || '';
     var address = localStorage.getItem(KEY.address) || '';
     var mapLink = localStorage.getItem(KEY.map) || '';
@@ -964,7 +1000,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       if (oa !== ob) return oa - ob;
       return String(a.name || '').localeCompare(String(b.name || ''), 'ko');
     });
-    return { shop: shop, phone: phone, blog: blog, optout: optout, address: address, mapLink: mapLink, tpl3: tpl3, tplSeason: tplSeason, customers: customers, sent: sent, seasonSents: seasonSents, seasonItems: seasonItems };
+    return { shop: shop, phone: phone, blog: blog, recipe: recipe, optout: optout, address: address, mapLink: mapLink, tpl3: tpl3, tplSeason: tplSeason, customers: customers, sent: sent, seasonSents: seasonSents, seasonItems: seasonItems };
   }
 
   function reload(){
@@ -972,6 +1008,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     state.shop = data.shop;
     state.phone = data.phone;
     state.blog = data.blog;
+    state.recipe = data.recipe;
     state.optout = data.optout;
     state.address = data.address;
     state.mapLink = data.mapLink;
@@ -984,7 +1021,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
   }
 
   function shopInfo(){
-    return { shop: state.shop, phone: state.phone, blog: state.blog, optout: state.optout, address: state.address, map: state.mapLink };
+    return { shop: state.shop, phone: state.phone, blog: state.blog, recipe: state.recipe, optout: state.optout, address: state.address, map: state.mapLink };
   }
 
   function isoAtLocal(dateStr, hour, minute){
@@ -1051,6 +1088,54 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     localStorage.setItem(KEY.seasonSeeded, new Date().toISOString());
   }
 
+  /* 구버전 localStorage에 저장된 '&' 가게 이름·문구를 안전한 글자로 한 번 바꿔 둔다. */
+  function migrateV1Data(){
+    try {
+      var shop = localStorage.getItem(KEY.shop);
+      if (shop === OLD_DEFAULT_SHOP_V1) localStorage.setItem(KEY.shop, DEFAULT_SHOP);
+      else if (shop && shop.indexOf('&') !== -1) localStorage.setItem(KEY.shop, safeSmsBody(shop));
+      var ts = localStorage.getItem(KEY.tplSeason);
+      if (ts === OLD_DEFAULT_TPL_SEASON_V1) localStorage.setItem(KEY.tplSeason, DEFAULT_TPL_SEASON);
+      else if (ts && ts.indexOf('&') !== -1) localStorage.setItem(KEY.tplSeason, safeSmsBody(ts));
+      var t3 = localStorage.getItem(KEY.tpl3);
+      if (t3 && t3.indexOf('&') !== -1) localStorage.setItem(KEY.tpl3, safeSmsBody(t3));
+    } catch (e) {}
+  }
+
+  function isOldDefaultSeason(items){
+    if (!items || items.length !== OLD_DEFAULT_SEASON_V1.length) return false;
+    for (var i = 0; i < OLD_DEFAULT_SEASON_V1.length; i++){
+      var o = OLD_DEFAULT_SEASON_V1[i], hit = null;
+      for (var j = 0; j < items.length; j++){ if (items[j].id === o.id){ hit = items[j]; break; } }
+      if (!hit) return false;
+      if (hit.name !== o.name || Number(hit.from) !== o.from || Number(hit.to) !== o.to) return false;
+    }
+    return true;
+  }
+
+  /* 예전 기본 제철 품목을 손대지 않고 쓰던 경우에만 새 기본 목록(겨울 오색채소 꾸러미·한라봉·레드향 등)으로 한 번 바꿔 준다. */
+  function migrateSeasonToV2(){
+    try {
+      var seeded = localStorage.getItem(KEY.seasonSeeded) || '';
+      if (seeded.indexOf('v2') === 0) return;
+      var items = [];
+      var ks = [];
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (k && k.indexOf(KEY.seasonItem) === 0){
+          ks.push(k);
+          try { var rec = JSON.parse(localStorage.getItem(k)); if (rec) items.push(rec); } catch (e) {}
+        }
+      }
+      if (!items.length) return; /* 아직 품목이 없으면 seedSeasonIfNeeded가 새 기본값으로 채운다 */
+      if (isOldDefaultSeason(items)){
+        ks.forEach(function(k2){ localStorage.removeItem(k2); });
+        DEFAULT_SEASON.forEach(function(it){ localStorage.setItem(KEY.seasonItem + it.id, JSON.stringify(it)); });
+      }
+      localStorage.setItem(KEY.seasonSeeded, 'v2:' + new Date().toISOString());
+    } catch (e) {}
+  }
+
   function findCustomer(id){
     for (var i = 0; i < state.customers.length; i++){
       if (state.customers[i].id === id) return state.customers[i];
@@ -1087,6 +1172,19 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       document.body.removeChild(ta);
       return ok;
     } catch (e) { return false; }
+  }
+
+  /* 문자 앱으로 넘어가기 전에 전체 본문을 클립보드에도 넣어 둔다(문자 앱이 일부를 잘라도 붙여넣기로 복구).
+     실패해도 sms: 이동은 그대로 진행된다. */
+  function copyBeforeSms(msg){
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        var p = navigator.clipboard.writeText(msg);
+        if (p && typeof p.catch === 'function') p.catch(function(){});
+      } else {
+        legacyCopy(msg);
+      }
+    } catch (e) {}
   }
 
   function openCopySheet(who, msg){
@@ -1139,7 +1237,9 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     card.appendChild(head);
     card.appendChild(el('div', { 'class': 'cphone' }, [formatPhone(c.phone) + ' · ' + fmtKoDate(c.buyDate) + ' 구매']));
 
-    card.appendChild(el('a', { 'class': 'btn btn-primary btn-send btn-block', 'href': smsHref(c.phone, msg, isIOSDevice()) }, ['문자 보내기']));
+    var sendBtn = el('a', { 'class': 'btn btn-primary btn-send btn-block', 'href': smsHref(c.phone, msg, isIOSDevice()) }, ['문자 보내기']);
+    sendBtn.addEventListener('click', function(){ copyBeforeSms(msg); });
+    card.appendChild(sendBtn);
 
     var row2 = el('div', { 'class': 'row2' });
     var sentBtn = el('button', { type: 'button', 'class': 'btn btn-soft' }, ['보냈어요 ✓']);
@@ -1257,7 +1357,9 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     card.appendChild(head);
     card.appendChild(el('div', { 'class': 'cphone' }, [formatPhone(c.phone)]));
 
-    card.appendChild(el('a', { 'class': 'btn btn-primary btn-send btn-block', 'href': smsHref(c.phone, msg, isIOSDevice()) }, ['문자 보내기']));
+    var sendBtn = el('a', { 'class': 'btn btn-primary btn-send btn-block', 'href': smsHref(c.phone, msg, isIOSDevice()) }, ['문자 보내기']);
+    sendBtn.addEventListener('click', function(){ copyBeforeSms(msg); });
+    card.appendChild(sendBtn);
 
     var row2 = el('div', { 'class': 'row2' });
     var sentBtn = el('button', { type: 'button', 'class': 'btn btn-soft' }, ['보냈어요 ✓']);
@@ -1765,6 +1867,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     $('#sPhone').value = state.phone || DEFAULT_PHONE;
     $('#sOptout').value = state.optout || DEFAULT_OPTOUT;
     $('#sBlog').value = state.blog || DEFAULT_BLOG;
+    $('#sRecipe').value = state.recipe || DEFAULT_RECIPE;
     $('#sAddress').value = state.address || DEFAULT_ADDRESS;
     $('#sMap').value = state.mapLink || DEFAULT_MAP;
     $('#sTpl3').value = state.tpl3 || DEFAULT_TPL3;
@@ -1828,6 +1931,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     bindInfoField('#sPhone', KEY.phone, 'phone', DEFAULT_PHONE);
     bindInfoField('#sOptout', KEY.optout, 'optout', DEFAULT_OPTOUT);
     bindInfoField('#sBlog', KEY.blog, 'blog', DEFAULT_BLOG);
+    bindInfoField('#sRecipe', KEY.recipe, 'recipe', DEFAULT_RECIPE);
     bindInfoField('#sAddress', KEY.address, 'address', DEFAULT_ADDRESS);
     bindInfoField('#sMap', KEY.map, 'mapLink', DEFAULT_MAP);
 
@@ -1978,6 +2082,8 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
 
   function init(){
     applyTestMode();
+    migrateV1Data();
+    migrateSeasonToV2();
     seedIfNeeded();
     seedSeasonIfNeeded();
     reload();
