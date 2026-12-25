@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 야채집 문자 도우미 v4 (2026-12-25): 산 물건 선택 · 손님 카드에 구매 품목 표시 · CSV(엑셀) 불러오기 추가 · 캐시 bada-vege-sms-v4 -->
+<!-- 야채집 문자 도우미 v5 (2026-12-25): 손님 주소(선택) 입력 · 손님 카드 📍 주소 표시·탭 복사 · CSV 주소 열 추가·불러오기 · 캐시 bada-vege-sms-v5 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130E" media="(prefers-color-scheme: dark)">
 <title>야채집 문자 도우미</title>
-<meta name="description" content="🌿 제주특산물·산야초 제철 채소 소식과 안부 문자를 한 번에 보내는 무료 도우미예요 💚">
+<meta name="description" content="🌿 제주특산물·산야초, 제철 채소 소식과 안부 문자를 한 번에 보내는 무료 도우미예요 💚">
 <link rel="canonical" href="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -22,16 +22,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="야채집 문자 도우미">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="🍊⛰️ 바다가아름다운 마을 · 야채집 문자 도우미 💚">
-<meta property="og:description" content="🌿 제주특산물·산야초 제철 채소 소식과 안부 문자를 한 번에 보내는 무료 도우미예요 💚">
+<meta property="og:title" content="🍊⛰️ 바다가 아름다운 마을 · 야채집 문자 도우미 💚">
+<meta property="og:description" content="🌿 제주특산물·산야초, 제철 채소 소식과 안부 문자를 한 번에 보내는 무료 도우미예요 💚">
 <meta property="og:url" content="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/">
 <meta property="og:image" content="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="제주 바다가아름다운 마을에서 보내는 신선한 채소 상자">
+<meta property="og:image:alt" content="제주 바다가 아름다운 마을에서 보내는 신선한 채소 상자">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🍊⛰️ 바다가아름다운 마을 · 야채집 문자 도우미 💚">
-<meta name="twitter:description" content="🌿 제주특산물·산야초 제철 채소 소식과 안부 문자를 한 번에 보내는 무료 도우미예요 💚">
+<meta name="twitter:title" content="🍊⛰️ 바다가 아름다운 마을 · 야채집 문자 도우미 💚">
+<meta name="twitter:description" content="🌿 제주특산물·산야초, 제철 채소 소식과 안부 문자를 한 번에 보내는 무료 도우미예요 💚">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/og-image.jpg">
 <style>
 :root{
@@ -156,6 +156,10 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
 .item-other{margin-top:10px;}
 .item-other .tfield{min-height:54px;font-size:18px;}
 .citems{display:block;margin:-6px 0 12px;padding:7px 12px;border-radius:12px;background:var(--green-soft);color:var(--green-deep);font-size:17px;font-weight:700;line-height:1.45;}
+.caddr{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;width:100%;margin:-4px 0 12px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--fill);color:var(--text);font-family:inherit;font-size:17px;font-weight:700;line-height:1.45;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s ease-out,background-color .15s ease-out;}
+.caddr:active{transform:scale(.985);}
+.caddr-txt{flex:1 1 auto;min-width:0;}
+.caddr-hint{flex:none;font-size:14px;font-weight:600;color:var(--quiet);white-space:nowrap;padding-top:2px;}
 .btn-save{width:100%;min-height:70px;font-size:24px;font-family:Jua, Pretendard, sans-serif;font-weight:400;border-radius:20px;margin-top:4px;}
 .error{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--red-soft);color:var(--red);font-size:17px;font-weight:700;line-height:1.4;}
 .edit-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--green-soft);color:var(--green-deep);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:17px;font-weight:700;}
@@ -307,10 +311,10 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
   </header>
 
   <section class="hero" id="hero" aria-label="가게 소개">
-    <img id="heroImg" class="hero-img" src="cover.jpg" alt="제주 바다가아름다운 마을에서 보내는 신선한 채소 상자">
+    <img id="heroImg" class="hero-img" src="cover.jpg" alt="제주 바다가 아름다운 마을에서 보내는 신선한 채소 상자">
     <div class="hero-cap">
-      <p class="hero-name">바다가아름다운 마을</p>
-      <p class="hero-sub">제주특산물·산야초 · 전국택배 가능</p>
+      <p class="hero-name">바다가 아름다운 마을</p>
+      <p class="hero-sub">제주특산물·산야초 · 전국 택배 가능</p>
     </div>
   </section>
 
@@ -335,6 +339,10 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       <label class="field">
         <span class="lbl">전화번호</span>
         <input class="tfield tfield-big" id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678">
+      </label>
+      <label class="field">
+        <span class="lbl">주소 <span class="lbl-optional">(선택 · 택배 보낼 때)</span></span>
+        <input class="tfield" id="fAddress" type="text" autocomplete="street-address" placeholder="예: 경기 성남시 분당구 ○○로 12, 101호">
       </label>
       <div class="field">
         <label class="consent-toggle" id="consentToggle" for="fConsent">
@@ -424,7 +432,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
 
       <div class="set-block no-print">
         <h3 class="set-title">제철 품목 달력 <span class="set-sub">(추가·수정·삭제)</span></h3>
-        <p class="hint">지금 월에 맞는 품목은 ‘지금 제철!’로 표시돼요.</p>
+        <p class="hint">이번 달에 맞는 품목은 ‘지금 제철!’로 표시돼요.</p>
         <div id="seasonAdminList" class="stack"></div>
         <form id="seasonAddForm" class="season-add" novalidate>
           <label class="field-sm"><span class="lbl-sm">새 품목 이름</span>
@@ -434,7 +442,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
             <label class="field-sm"><span class="lbl-sm">시작 월</span><select class="tfield" id="sAddFrom" aria-label="시작 월"></select></label>
             <label class="field-sm"><span class="lbl-sm">끝 월</span><select class="tfield" id="sAddTo" aria-label="끝 월"></select></label>
           </div>
-          <p class="hint">1월~12월로 고르면 ‘연중’으로 나와요.</p>
+          <p class="hint">1월부터 12월까지 고르면 ‘연중’으로 나와요.</p>
           <button type="submit" class="btn btn-soft btn-block">제철 품목 추가</button>
         </form>
         <button type="button" id="resetSeason" class="btn btn-soft btn-sm btn-block" style="margin-top:10px;">기본 제철 품목으로 되돌리기</button>
@@ -491,7 +499,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
             <button id="csvImportNo" type="button" class="btn btn-soft">취소</button>
           </div>
         </div>
-        <p class="hint">폰을 바꿨을 때 전에 내려받은 CSV 파일을 골라 주세요. 같은 번호는 최신 정보로 맞추고, 새 번호는 더해요.</p>
+        <p class="hint">폰을 바꿨을 때 전에 내려받은 CSV 파일을 골라 주세요. 같은 번호는 최신 정보로 맞추고, 새 번호는 더해요. 주소도 CSV에 함께 저장돼요.</p>
         <button id="printBtn" type="button" class="btn btn-soft btn-block" style="margin-top:10px;">인쇄하기</button>
         <button id="clearSamplesBtn" type="button" class="btn js-clear-samples btn-block" style="margin-top:10px;background:var(--orange-soft);color:var(--orange-text);border:2px solid var(--orange);" hidden>예시 손님 지우기</button>
       </div>
@@ -568,8 +576,9 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     { id:'s-10', name:'방울양배추', from:11, to:3 },
     { id:'s-11', name:'채소꾸러미', from:1, to:12 }
   ];
-  var DEFAULT_SHOP = '제주특산물·산야초 · 바다가아름다운 마을';
+  var DEFAULT_SHOP = '제주특산물·산야초 · 바다가 아름다운 마을';
   var OLD_DEFAULT_SHOP_V1 = '제주특산물\u0026산야초 · 바다가아름다운 마을';
+  var OLD_DEFAULT_SHOP_V2 = '제주특산물·산야초 · 바다가아름다운 마을';
   var DEFAULT_PHONE = '010-9701-8393';
   var DEFAULT_BLOG = 'https://m.blog.naver.com/jindokae2000';
   var DEFAULT_RECIPE = 'https://m.blog.naver.com/jindokae2000/224488943105';
@@ -843,7 +852,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
   }
 
   function buildCSV(customers, sentMap, seasonSentMap){
-    var header = ['이름', '전화번호', '알림동의', '동의일', '구매일', '구입물품', '3일 안내일', '3일 보냄', '제철 안내 보냄', '비고'];
+    var header = ['이름', '전화번호', '주소', '알림 동의', '동의일', '구매일', '구입 물품', '3일 안내일', '3일 보냄', '제철 안내 보냄', '비고'];
     var rows = [header];
     var list = customers || [];
     for (var i = 0; i < list.length; i++){
@@ -853,6 +862,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       rows.push([
         c.name || '',
         c.phone || '',
+        customerAddress(c),
         consent ? '동의' : '미동의',
         consent ? (c.consentDate || '') : '',
         c.buyDate || '',
@@ -873,7 +883,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
   }
 
   /* CSV(엑셀) 불러오기: 이 앱에서 내려받은 CSV(UTF-8 BOM 포함/미포함 모두)를 읽어
-     손님 객체로 바꾼다. 구입물품 열이 없는 v1~v3 CSV도 그대로 읽힌다. */
+     손님 객체로 바꾼다. 구입 물품·주소 열이 없는 v1~v3 CSV와 주소 열이 없는 v4 CSV도 그대로 읽힌다. */
   function parseCSVText(text){
     var s = String(text == null ? '' : text).replace(/^\uFEFF/, '');
     var rows = [], row = [], field = '', inQ = false, i = 0;
@@ -948,8 +958,15 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       }
     }
     if (!header) return { customers: [], skipped: 0, error: 'noheader' };
-    function col(name){ return header.indexOf(name); }
-    var iName = col('이름'), iPhone = col('전화번호'), iConsent = col('알림동의'), iConsentDate = col('동의일'), iBuyDate = col('구매일'), iItems = col('구입물품'), iSent3 = col('3일 보냄'), iSeasonSent = col('제철 안내 보냄'), iNote = col('비고');
+    /* v5부터 머리글은 ‘알림 동의’·‘구입 물품’으로 띄어 쓴다. 예전 CSV의 ‘알림동의’·‘구입물품’도 그대로 읽는다. */
+    function col(name){
+      var hit = header.indexOf(name);
+      if (hit >= 0) return hit;
+      if (name === '알림 동의') return header.indexOf('알림동의');
+      if (name === '구입 물품') return header.indexOf('구입물품');
+      return -1;
+    }
+    var iName = col('이름'), iPhone = col('전화번호'), iAddress = col('주소'), iConsent = col('알림 동의'), iConsentDate = col('동의일'), iBuyDate = col('구매일'), iItems = col('구입 물품'), iSent3 = col('3일 보냄'), iSeasonSent = col('제철 안내 보냄'), iNote = col('비고');
     var customers = [], skipped = 0;
     for (var r2 = hIdx + 1; r2 < rows.length; r2++){
       var cells = rows[r2];
@@ -959,6 +976,8 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       customers.push({
         name: cell(iName),
         phone: formatPhone(phone),
+        hasAddressCol: iAddress >= 0,
+        address: iAddress >= 0 ? cell(iAddress) : '',
         hasConsentCol: iConsent >= 0,
         consent: parseConsentCell(cell(iConsent)),
         consentDate: isYmd(cell(iConsentDate)) ? cell(iConsentDate) : '',
@@ -973,7 +992,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     return { customers: customers, skipped: skipped, error: '' };
   }
 
-  /* 같은 전화번호는 기존 손님에 최신 정보(이름·동의·구매일·구입물품 등)로 보강하고, 새 번호는 더한다. */
+  /* 같은 전화번호는 기존 손님에 최신 정보(이름·주소·동의·구매일·구입 물품 등)로 보강하고, 새 번호는 더한다. */
   function planCustomerImport(existing, rows, today){
     var byPhone = {};
     var list = existing || [];
@@ -1000,6 +1019,8 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       }
       var prevItems = prev ? customerItems(prev) : [];
       var items = (row.hasItemsCol && row.items && row.items.length) ? normItems(row.items) : prevItems;
+      var prevAddress = prev ? customerAddress(prev) : '';
+      var address = (row.hasAddressCol && row.address) ? String(row.address).trim() : prevAddress;
       var rec = {
         id: id,
         name: (row.name || (prev && prev.name) || '손님'),
@@ -1009,6 +1030,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
         consentDate: consentDate
       };
       if (items.length) rec.items = items;
+      if (address) rec.address = address;
       if (row.sample || (prev && (prev.sample || isSampleId(prev.id)))) rec.sample = true;
       entries.push({ id: id, rec: rec, isNew: isNew, sent3: row.sent3 || '', seasonSent: row.seasonSent || [] });
       if (isNew) added++; else updated++;
@@ -1267,6 +1289,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       var isConsent = (rec.id === 'sample-1' || rec.id === 'sample-2');
       var next = { id: rec.id, name: rec.name, phone: rec.phone, buyDate: rec.buyDate, consent: isConsent, consentDate: isConsent ? (rec.buyDate || '') : '', sample: true };
       if (rec.items) next.items = rec.items;
+      if (rec.address) next.address = rec.address;
       localStorage.setItem(k2, JSON.stringify(next));
     });
   }
@@ -1313,8 +1336,11 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
   function migrateV1Data(){
     try {
       var shop = localStorage.getItem(KEY.shop);
-      if (shop === OLD_DEFAULT_SHOP_V1) localStorage.setItem(KEY.shop, DEFAULT_SHOP);
-      else if (shop && shop.indexOf('&') !== -1) localStorage.setItem(KEY.shop, safeSmsBody(shop));
+      if (shop === OLD_DEFAULT_SHOP_V1 || shop === OLD_DEFAULT_SHOP_V2) localStorage.setItem(KEY.shop, DEFAULT_SHOP);
+      else if (shop && shop.indexOf('&') !== -1){
+        var fixedShop = safeSmsBody(shop);
+        localStorage.setItem(KEY.shop, fixedShop === OLD_DEFAULT_SHOP_V2 ? DEFAULT_SHOP : fixedShop);
+      }
       var ts = localStorage.getItem(KEY.tplSeason);
       if (ts && ts.indexOf('&') !== -1) localStorage.setItem(KEY.tplSeason, safeSmsBody(ts));
       var t3 = localStorage.getItem(KEY.tpl3);
@@ -1409,6 +1435,22 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     } catch (e) { return false; }
   }
 
+  /* 주소를 클립보드에 복사한다. 클립보드 API가 되면 그걸 쓰고, 안 되면 예전 방식으로 복사한다. */
+  function copyAddress(addr){
+    var done = function(){ showToast('주소 복사했어요!', addr); };
+    var fallback = function(){
+      if (legacyCopy(addr)) done();
+      else showToast('주소를 복사하지 못했어요', '주소를 길게 눌러 직접 복사해 주세요.');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      try {
+        navigator.clipboard.writeText(addr).then(done, fallback);
+        return;
+      } catch (e) {}
+    }
+    fallback();
+  }
+
   /* 문자 앱으로 넘어가기 전에 전체 본문을 클립보드에도 넣어 둔다(문자 앱이 일부를 잘라도 붙여넣기로 복구).
      실패해도 sms: 이동은 그대로 진행된다. */
   function copyBeforeSms(msg){
@@ -1467,6 +1509,21 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     if (its.length) card.appendChild(el('div', { 'class': 'citems' }, ['🛒 ' + its.join(', ')]));
   }
 
+  function customerAddress(c){
+    return String((c && c.address) || '').trim();
+  }
+
+  /* 손님 카드에 주소가 있으면 ‘📍 주소’ 한 줄을 보여 준다. 누르면 주소가 클립보드에 복사된다. 없으면 안 그린다. */
+  function appendAddressLine(card, c){
+    var addr = customerAddress(c);
+    if (!addr) return;
+    var btn = el('button', { type: 'button', 'class': 'caddr', 'aria-label': '주소 복사: ' + addr });
+    btn.appendChild(el('span', { 'class': 'caddr-txt' }, ['📍 ' + addr]));
+    btn.appendChild(el('span', { 'class': 'caddr-hint' }, ['탭해서 복사']));
+    btn.addEventListener('click', function(){ copyAddress(addr); });
+    card.appendChild(btn);
+  }
+
   function buildDueCard(item){
     var c = item.cust;
     var msg = buildThanksMessage(c, state.tpl3, shopInfo());
@@ -1478,6 +1535,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     card.appendChild(head);
     card.appendChild(el('div', { 'class': 'cphone' }, [formatPhone(c.phone) + ' · ' + fmtKoDate(c.buyDate) + ' 구매']));
     appendItemsLine(card, c);
+    appendAddressLine(card, c);
 
     var sendBtn = el('a', { 'class': 'btn btn-primary btn-send btn-block', 'href': smsHref(c.phone, msg, isIOSDevice()) }, ['문자 보내기']);
     sendBtn.addEventListener('click', function(){ copyBeforeSms(msg); });
@@ -1599,6 +1657,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     card.appendChild(head);
     card.appendChild(el('div', { 'class': 'cphone' }, [formatPhone(c.phone)]));
     appendItemsLine(card, c);
+    appendAddressLine(card, c);
 
     var sendBtn = el('a', { 'class': 'btn btn-primary btn-send btn-block', 'href': smsHref(c.phone, msg, isIOSDevice()) }, ['문자 보내기']);
     sendBtn.addEventListener('click', function(){ copyBeforeSms(msg); });
@@ -1650,7 +1709,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
           empty.appendChild(el('p', { 'class': 'empty-big' }, ['아직 손님이 없어요']));
           empty.appendChild(el('p', { 'class': 'empty-sub' }, ['1. 손님 적기에서 손님을 먼저 적어 주세요.']));
         } else {
-          empty.appendChild(el('p', { 'class': 'empty-big' }, ['제철 소식 받기로 한 손님이 없어요']));
+          empty.appendChild(el('p', { 'class': 'empty-big' }, ['제철 소식을 받기로 한 손님이 없어요']));
           empty.appendChild(el('p', { 'class': 'empty-sub' }, ['손님을 적을 때 ‘제철 소식 받기’를 체크하면 여기에 나와요.']));
         }
       } else {
@@ -1930,6 +1989,8 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     if (rec.consent) rec.consentDate = todayStr();
     var its = customerItems(c);
     if (its.length) rec.items = its;
+    var addr = customerAddress(c);
+    if (addr) rec.address = addr;
     if (c.sample || isSampleId(c.id)) rec.sample = true;
     localStorage.setItem(KEY.cust + id, JSON.stringify(rec));
     reload();
@@ -2144,6 +2205,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
   function resetFormFields(){
     $('#fName').value = '';
     $('#fPhone').value = '';
+    $('#fAddress').value = '';
     $('#fConsent').checked = false;
     syncConsentUi();
     setFormItems([]);
@@ -2157,6 +2219,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     state.pendingDeleteId = null;
     $('#fName').value = c.name || '';
     $('#fPhone').value = formatPhone(c.phone || '');
+    $('#fAddress').value = c.address || '';
     $('#fConsent').checked = consentOf(c);
     syncConsentUi();
     setFormItems(customerItems(c));
@@ -2197,8 +2260,10 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       consentDate = (prev && consentOf(prev) && prev.consentDate) ? prev.consentDate : today;
     }
     var items = getFormItems();
+    var address = $('#fAddress').value.trim();
     var rec = { id: id, name: name, phone: formatPhone(digits), buyDate: buyDate, consent: consent, consentDate: consentDate };
     if (items.length) rec.items = items;
+    if (address) rec.address = address;
     if (isSampleId(id)) rec.sample = true;
     localStorage.setItem(KEY.cust + id, JSON.stringify(rec));
 
@@ -2268,6 +2333,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       hideFormError();
     });
     $('#fName').addEventListener('input', hideFormError);
+    $('#fAddress').addEventListener('input', hideFormError);
     $('#fConsent').addEventListener('change', syncConsentUi);
     $('#cancelEditBtn').addEventListener('click', cancelEdit);
 
