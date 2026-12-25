@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 야채집 문자 도우미 v3 (2026-12-25): 기본 문자 문구를 빈 줄·이모티콘으로 다듬음 · {이모지} 변수 추가 · 캐시 bada-vege-sms-v3 -->
+<!-- 야채집 문자 도우미 v4 (2026-12-25): 산 물건 선택 · 손님 카드에 구매 품목 표시 · CSV(엑셀) 불러오기 추가 · 캐시 bada-vege-sms-v4 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130E" media="(prefers-color-scheme: dark)">
 <title>야채집 문자 도우미</title>
-<meta name="description" content="제주특산물·산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
+<meta name="description" content="🌿 제주특산물·산야초 제철 채소 소식과 안부 문자를 한 번에 보내는 무료 도우미예요 💚">
 <link rel="canonical" href="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -22,16 +22,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="야채집 문자 도우미">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="야채집 문자 도우미">
-<meta property="og:description" content="제주특산물·산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
+<meta property="og:title" content="🍊⛰️ 바다가아름다운 마을 · 야채집 문자 도우미 💚">
+<meta property="og:description" content="🌿 제주특산물·산야초 제철 채소 소식과 안부 문자를 한 번에 보내는 무료 도우미예요 💚">
 <meta property="og:url" content="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/">
 <meta property="og:image" content="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="제주 바다가아름다운 마을에서 보내는 신선한 채소 상자">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="야채집 문자 도우미">
-<meta name="twitter:description" content="제주특산물·산야초 · 바다가아름다운 마을 — 손님께 3일 안부와 제철 소식을 문자로 보내는 도우미">
+<meta name="twitter:title" content="🍊⛰️ 바다가아름다운 마을 · 야채집 문자 도우미 💚">
+<meta name="twitter:description" content="🌿 제주특산물·산야초 제철 채소 소식과 안부 문자를 한 번에 보내는 무료 도우미예요 💚">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/-bada-vege-sms-bada-vege-sms/og-image.jpg">
 <style>
 :root{
@@ -145,6 +145,17 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
 .consent-text{display:flex;flex-direction:column;line-height:1.3;min-width:0;}
 .consent-text b{font-size:22px;color:var(--text);}
 .consent-text small{font-size:15.5px;color:var(--quiet);font-weight:600;}
+/* 산 물건 (선택) 칩 */
+.lbl-optional{font-size:15.5px;font-weight:600;color:var(--quiet);}
+.item-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.item-chip{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 15px;border-radius:999px;border:2px solid var(--line);background:var(--fill);color:var(--text);font-size:18px;font-weight:700;line-height:1.2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:transform .12s ease-out, background-color .15s ease-out;}
+.item-chip:active{transform:scale(.96);}
+.item-chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on-green);}
+.item-chip[aria-pressed="true"]::before{content:"✓ ";}
+.item-chip-other[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green-deep);}
+.item-other{margin-top:10px;}
+.item-other .tfield{min-height:54px;font-size:18px;}
+.citems{display:block;margin:-6px 0 12px;padding:7px 12px;border-radius:12px;background:var(--green-soft);color:var(--green-deep);font-size:17px;font-weight:700;line-height:1.45;}
 .btn-save{width:100%;min-height:70px;font-size:24px;font-family:Jua, Pretendard, sans-serif;font-weight:400;border-radius:20px;margin-top:4px;}
 .error{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--red-soft);color:var(--red);font-size:17px;font-weight:700;line-height:1.4;}
 .edit-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--green-soft);color:var(--green-deep);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:17px;font-weight:700;}
@@ -222,6 +233,10 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
 .field-sm .tfield{min-height:54px;font-size:18px;}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 @media (max-width:520px){ .grid2{grid-template-columns:1fr;} }
+#csvBtn,#csvImportBtn{font-size:17px;padding:10px 8px;white-space:normal;line-height:1.3;}
+.import-confirm{margin-top:12px;padding:14px;border-radius:16px;background:var(--green-soft);border:2px solid var(--green);}
+.import-msg{margin:0 0 12px;font-size:18px;font-weight:700;line-height:1.55;color:var(--green-deep);white-space:pre-line;}
+.file-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;}
 .cust-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;}
 .cust-row.confirm-row{background:var(--red-soft);border-color:var(--red);}
 .cust-main{flex:1 1 200px;min-width:0;}
@@ -329,6 +344,21 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
             <small>제철 채소가 나오면 문자로 알려드려요</small>
           </span>
         </label>
+      </div>
+      <div class="field">
+        <span class="lbl" id="itemChipsLabel">산 물건 <span class="lbl-optional">(선택 · 안 눌러도 돼요)</span></span>
+        <div id="itemChips" class="item-chips" role="group" aria-labelledby="itemChipsLabel">
+          <button type="button" class="item-chip" data-item="감귤" aria-pressed="false">감귤</button>
+          <button type="button" class="item-chip" data-item="한라봉·레드향" aria-pressed="false">한라봉·레드향</button>
+          <button type="button" class="item-chip" data-item="오색채소 꾸러미" aria-pressed="false">오색채소 꾸러미</button>
+          <button type="button" class="item-chip" data-item="미니밤호박" aria-pressed="false">미니밤호박</button>
+          <button type="button" class="item-chip" data-item="초당옥수수" aria-pressed="false">초당옥수수</button>
+          <button type="button" class="item-chip" data-item="햇양파" aria-pressed="false">햇양파</button>
+          <button type="button" class="item-chip item-chip-other" id="itemOtherBtn" aria-pressed="false" aria-controls="itemOtherWrap">기타(직접 적기)</button>
+        </div>
+        <div id="itemOtherWrap" class="item-other" hidden>
+          <input class="tfield" id="fItemOther" type="text" autocomplete="off" placeholder="예: 무청, 고춧가루" aria-label="기타 산 물건">
+        </div>
       </div>
       <p id="formError" class="error" role="alert" hidden></p>
       <button type="submit" class="btn btn-primary btn-save" id="saveBtn">저장하기</button>
@@ -451,8 +481,18 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       <div class="set-block no-print">
         <div class="btn-row">
           <a id="csvBtn" class="btn btn-soft" download="손님목록.csv">CSV(엑셀) 내려받기</a>
-          <button id="printBtn" type="button" class="btn btn-soft">인쇄하기</button>
+          <button id="csvImportBtn" type="button" class="btn btn-soft">CSV(엑셀) 불러오기</button>
         </div>
+        <input id="csvImportFile" class="file-hidden" type="file" accept=".csv,text/csv" aria-label="CSV 파일 고르기">
+        <div id="csvImportConfirm" class="import-confirm" role="status" hidden>
+          <p id="csvImportMsg" class="import-msg"></p>
+          <div class="btn-row">
+            <button id="csvImportYes" type="button" class="btn btn-primary">불러오기</button>
+            <button id="csvImportNo" type="button" class="btn btn-soft">취소</button>
+          </div>
+        </div>
+        <p class="hint">폰을 바꿨을 때 전에 내려받은 CSV 파일을 골라 주세요. 같은 번호는 최신 정보로 맞추고, 새 번호는 더해요.</p>
+        <button id="printBtn" type="button" class="btn btn-soft btn-block" style="margin-top:10px;">인쇄하기</button>
         <button id="clearSamplesBtn" type="button" class="btn js-clear-samples btn-block" style="margin-top:10px;background:var(--orange-soft);color:var(--orange-text);border:2px solid var(--orange);" hidden>예시 손님 지우기</button>
       </div>
     </div>
@@ -493,6 +533,8 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     cust:'veggie:cust:', sent:'veggie:sent:', seasonSent:'veggie:seasonSent:',
     seasonItem:'veggie:seasonItem:', seeded:'veggie:seeded', seasonSeeded:'veggie:seasonSeeded'
   };
+  /* 1. 손님 적기에서 고르는 산 물건 칩 (선택 · 안 눌러도 저장돼요) */
+  var ITEM_CHIPS = ['감귤', '한라봉·레드향', '오색채소 꾸러미', '미니밤호박', '초당옥수수', '햇양파'];
   var VEGGIE_EMOJI = {'감귤':'🍊', '청귤':'🍊', '한라봉':'🍊', '레드향':'🍊', '한라봉·레드향':'🍊', '콜라비':'🥬', '비트':'🥬', '브로콜리':'🥦', '초당옥수수':'🌽', '채소꾸러미':'🧺', '오색채소 꾸러미':'🧺', '꼬깔양배추':'🥬', '방울양배추':'🥬', '미니단호박':'🎃', '미니밤호박':'🎃', '겨울당근':'🥕', '겨울감자':'🥔', '햇양파':'🧅'};
   var DEFAULT_EMOJI = '🥬';
   var DEFAULT_SEASON = [
@@ -776,8 +818,32 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     return parts;
   }
 
+  function customerItems(c){
+    if (!c || !Array.isArray(c.items)) return [];
+    var out = [];
+    for (var i = 0; i < c.items.length; i++){
+      var s = String(c.items[i] == null ? '' : c.items[i]).trim();
+      if (s && out.indexOf(s) === -1) out.push(s);
+    }
+    return out;
+  }
+
+  function normItems(list){
+    var out = [];
+    if (!Array.isArray(list)) return out;
+    for (var i = 0; i < list.length; i++){
+      var s = String(list[i] == null ? '' : list[i]).trim();
+      if (s && out.indexOf(s) === -1) out.push(s);
+    }
+    return out;
+  }
+
+  function itemsFromText(v){
+    return normItems(String(v == null ? '' : v).split(/[,;、\n\r]+/));
+  }
+
   function buildCSV(customers, sentMap, seasonSentMap){
-    var header = ['이름', '전화번호', '알림동의', '동의일', '구매일', '3일 안내일', '3일 보냄', '제철 안내 보냄', '비고'];
+    var header = ['이름', '전화번호', '알림동의', '동의일', '구매일', '구입물품', '3일 안내일', '3일 보냄', '제철 안내 보냄', '비고'];
     var rows = [header];
     var list = customers || [];
     for (var i = 0; i < list.length; i++){
@@ -790,6 +856,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
         consent ? '동의' : '미동의',
         consent ? (c.consentDate || '') : '',
         c.buyDate || '',
+        customerItems(c).join(', '),
         addDays(c.buyDate, 3),
         s3 ? ('보냄(' + tsToLocal(s3) + ')') : '',
         seasonSentParts(seasonSentMap, c.id).join('; '),
@@ -803,6 +870,151 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       lines.push(cells.join(','));
     }
     return '\uFEFF' + lines.join('\r\n');
+  }
+
+  /* CSV(엑셀) 불러오기: 이 앱에서 내려받은 CSV(UTF-8 BOM 포함/미포함 모두)를 읽어
+     손님 객체로 바꾼다. 구입물품 열이 없는 v1~v3 CSV도 그대로 읽힌다. */
+  function parseCSVText(text){
+    var s = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    var rows = [], row = [], field = '', inQ = false, i = 0;
+    while (i < s.length){
+      var ch = s.charAt(i);
+      if (inQ){
+        if (ch === '"'){
+          if (s.charAt(i + 1) === '"'){ field += '"'; i += 2; continue; }
+          inQ = false; i++; continue;
+        }
+        field += ch; i++; continue;
+      }
+      if (ch === '"'){ inQ = true; i++; continue; }
+      if (ch === ','){ row.push(field); field = ''; i++; continue; }
+      if (ch === '\r'){
+        if (s.charAt(i + 1) === '\n') i++;
+        row.push(field); rows.push(row); row = []; field = ''; i++; continue;
+      }
+      if (ch === '\n'){ row.push(field); rows.push(row); row = []; field = ''; i++; continue; }
+      field += ch; i++;
+    }
+    if (field !== '' || row.length){ row.push(field); rows.push(row); }
+    var out = [];
+    for (var r = 0; r < rows.length; r++){
+      var has = false;
+      for (var c = 0; c < rows[r].length; c++){
+        if (String(rows[r][c] == null ? '' : rows[r][c]).trim() !== ''){ has = true; break; }
+      }
+      if (has) out.push(rows[r]);
+    }
+    return out;
+  }
+
+  function parseLocalStamp(v){
+    var m = String(v == null ? '' : v).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    if (!m) return '';
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]));
+    return isNaN(d.getTime()) ? '' : d.toISOString();
+  }
+
+  function parseConsentCell(v){
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return false;
+    if (s.indexOf('미동의') !== -1) return false;
+    if (s === '동의' || s === '예' || s === 'Y' || s === 'y' || s === 'O' || s === 'true' || s === '1') return true;
+    return s.indexOf('동의') === 0;
+  }
+
+  function parseSeasonSentParts(v){
+    var out = [];
+    String(v == null ? '' : v).split(';').forEach(function(part){
+      part = part.trim();
+      if (!part) return;
+      var m = part.match(/^(.+?)\s+(\d{4}-\d{2})\s*\(([^)]+)\)\s*$/);
+      if (!m) return;
+      var ts = parseLocalStamp(m[3]);
+      if (!ts) return;
+      out.push({ itemName: m[1].trim(), ym: m[2], ts: ts });
+    });
+    return out;
+  }
+
+  function parseCustomerCsv(text){
+    var rows = parseCSVText(text);
+    if (!rows.length) return { customers: [], skipped: 0, error: 'empty' };
+    var header = null, hIdx = -1;
+    for (var r = 0; r < rows.length; r++){
+      var norm = [];
+      for (var c = 0; c < rows[r].length; c++) norm.push(String(rows[r][c] == null ? '' : rows[r][c]).trim());
+      if (norm.indexOf('전화번호') !== -1 && (norm.indexOf('이름') !== -1 || norm.indexOf('전화 번호') !== -1)){
+        header = norm; hIdx = r; break;
+      }
+    }
+    if (!header) return { customers: [], skipped: 0, error: 'noheader' };
+    function col(name){ return header.indexOf(name); }
+    var iName = col('이름'), iPhone = col('전화번호'), iConsent = col('알림동의'), iConsentDate = col('동의일'), iBuyDate = col('구매일'), iItems = col('구입물품'), iSent3 = col('3일 보냄'), iSeasonSent = col('제철 안내 보냄'), iNote = col('비고');
+    var customers = [], skipped = 0;
+    for (var r2 = hIdx + 1; r2 < rows.length; r2++){
+      var cells = rows[r2];
+      var cell = function(idx){ return (idx >= 0 && idx < cells.length) ? String(cells[idx] == null ? '' : cells[idx]).trim() : ''; };
+      var phone = phoneDigits(cell(iPhone));
+      if (phone.length < 9 || phone.length > 11){ skipped++; continue; }
+      customers.push({
+        name: cell(iName),
+        phone: formatPhone(phone),
+        hasConsentCol: iConsent >= 0,
+        consent: parseConsentCell(cell(iConsent)),
+        consentDate: isYmd(cell(iConsentDate)) ? cell(iConsentDate) : '',
+        buyDate: isYmd(cell(iBuyDate)) ? cell(iBuyDate) : '',
+        hasItemsCol: iItems >= 0,
+        items: iItems >= 0 ? itemsFromText(cell(iItems)) : [],
+        sample: cell(iNote).indexOf('예시') !== -1,
+        sent3: parseLocalStamp(cell(iSent3)),
+        seasonSent: parseSeasonSentParts(cell(iSeasonSent))
+      });
+    }
+    return { customers: customers, skipped: skipped, error: '' };
+  }
+
+  /* 같은 전화번호는 기존 손님에 최신 정보(이름·동의·구매일·구입물품 등)로 보강하고, 새 번호는 더한다. */
+  function planCustomerImport(existing, rows, today){
+    var byPhone = {};
+    var list = existing || [];
+    for (var i = 0; i < list.length; i++){
+      var c = list[i];
+      if (!c) continue;
+      var d0 = phoneDigits(c.phone);
+      if (d0 && !byPhone[d0]) byPhone[d0] = c;
+    }
+    var entries = [], added = 0, updated = 0, seq = 0;
+    (rows || []).forEach(function(row){
+      var d = phoneDigits(row.phone);
+      if (!d) return;
+      var prev = byPhone[d] || null;
+      var isNew = !prev;
+      var id = prev ? prev.id : ((row.sample ? 'sample-imp-' : 'c') + Date.now().toString(36) + '-' + seq + Math.random().toString(36).slice(2, 6));
+      seq++;
+      var prevConsent = prev ? consentOf(prev) : false;
+      var consent = row.hasConsentCol ? !!row.consent : prevConsent;
+      var consentDate = '';
+      if (consent){
+        consentDate = (row.consentDate && isYmd(row.consentDate)) ? row.consentDate
+          : ((prevConsent && prev && prev.consentDate) ? prev.consentDate : today);
+      }
+      var prevItems = prev ? customerItems(prev) : [];
+      var items = (row.hasItemsCol && row.items && row.items.length) ? normItems(row.items) : prevItems;
+      var rec = {
+        id: id,
+        name: (row.name || (prev && prev.name) || '손님'),
+        phone: formatPhone(d),
+        buyDate: (row.buyDate && isYmd(row.buyDate)) ? row.buyDate : ((prev && isYmd(prev.buyDate)) ? prev.buyDate : today),
+        consent: consent,
+        consentDate: consentDate
+      };
+      if (items.length) rec.items = items;
+      if (row.sample || (prev && (prev.sample || isSampleId(prev.id)))) rec.sample = true;
+      entries.push({ id: id, rec: rec, isNew: isNew, sent3: row.sent3 || '', seasonSent: row.seasonSent || [] });
+      if (isNew) added++; else updated++;
+      byPhone[d] = rec;
+    });
+    return { total: entries.length, added: added, updated: updated, entries: entries };
   }
 
   /* 삼성 메시지 등 일부 안드로이드 문자 앱은 sms: URI의 body 안에 '&'가 있으면
@@ -1054,6 +1266,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       if (Object.prototype.hasOwnProperty.call(rec, 'consent')) return;
       var isConsent = (rec.id === 'sample-1' || rec.id === 'sample-2');
       var next = { id: rec.id, name: rec.name, phone: rec.phone, buyDate: rec.buyDate, consent: isConsent, consentDate: isConsent ? (rec.buyDate || '') : '', sample: true };
+      if (rec.items) next.items = rec.items;
       localStorage.setItem(k2, JSON.stringify(next));
     });
   }
@@ -1248,6 +1461,12 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     return det;
   }
 
+  /* 손님 카드에 산 물건이 있으면 ‘🛒 감귤, 오색채소 꾸러미’ 한 줄을 보여 준다. 없으면 아예 안 그린다. */
+  function appendItemsLine(card, c){
+    var its = customerItems(c);
+    if (its.length) card.appendChild(el('div', { 'class': 'citems' }, ['🛒 ' + its.join(', ')]));
+  }
+
   function buildDueCard(item){
     var c = item.cust;
     var msg = buildThanksMessage(c, state.tpl3, shopInfo());
@@ -1258,6 +1477,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     if (item.overdueDays > 0) head.appendChild(el('span', { 'class': 'overdue' }, [item.overdueDays + '일 지남']));
     card.appendChild(head);
     card.appendChild(el('div', { 'class': 'cphone' }, [formatPhone(c.phone) + ' · ' + fmtKoDate(c.buyDate) + ' 구매']));
+    appendItemsLine(card, c);
 
     var sendBtn = el('a', { 'class': 'btn btn-primary btn-send btn-block', 'href': smsHref(c.phone, msg, isIOSDevice()) }, ['문자 보내기']);
     sendBtn.addEventListener('click', function(){ copyBeforeSms(msg); });
@@ -1378,6 +1598,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     head.appendChild(el('span', { 'class': 'badge-consent' }, [consentBadgeText(c)]));
     card.appendChild(head);
     card.appendChild(el('div', { 'class': 'cphone' }, [formatPhone(c.phone)]));
+    appendItemsLine(card, c);
 
     var sendBtn = el('a', { 'class': 'btn btn-primary btn-send btn-block', 'href': smsHref(c.phone, msg, isIOSDevice()) }, ['문자 보내기']);
     sendBtn.addEventListener('click', function(){ copyBeforeSms(msg); });
@@ -1707,6 +1928,8 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     if (!c) return;
     var rec = { id: c.id, name: c.name, phone: c.phone, buyDate: c.buyDate, consent: !consentOf(c), consentDate: '' };
     if (rec.consent) rec.consentDate = todayStr();
+    var its = customerItems(c);
+    if (its.length) rec.items = its;
     if (c.sample || isSampleId(c.id)) rec.sample = true;
     localStorage.setItem(KEY.cust + id, JSON.stringify(rec));
     reload();
@@ -1800,11 +2023,130 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     if (box) box.classList.toggle('on', !!cb.checked);
   }
 
+  /* ---- 산 물건 칩 (선택) ---- */
+  function setFormItems(items){
+    var list = normItems(items);
+    var chipVals = [], custom = [];
+    list.forEach(function(it){
+      if (ITEM_CHIPS.indexOf(it) !== -1) chipVals.push(it);
+      else custom.push(it);
+    });
+    var chips = document.querySelectorAll('#itemChips .item-chip[data-item]');
+    for (var i = 0; i < chips.length; i++){
+      var on = chipVals.indexOf(chips[i].getAttribute('data-item')) !== -1;
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var otherBtn = $('#itemOtherBtn');
+    var wrap = $('#itemOtherWrap');
+    var inp = $('#fItemOther');
+    if (!otherBtn || !wrap || !inp) return;
+    if (custom.length){
+      otherBtn.setAttribute('aria-pressed', 'true');
+      wrap.hidden = false;
+      inp.value = custom.join(', ');
+    } else {
+      otherBtn.setAttribute('aria-pressed', 'false');
+      wrap.hidden = true;
+      inp.value = '';
+    }
+  }
+
+  function getFormItems(){
+    var out = [];
+    var chips = document.querySelectorAll('#itemChips .item-chip[data-item]');
+    for (var i = 0; i < chips.length; i++){
+      if (chips[i].getAttribute('aria-pressed') === 'true'){
+        var v = chips[i].getAttribute('data-item');
+        if (out.indexOf(v) === -1) out.push(v);
+      }
+    }
+    if ($('#itemOtherBtn') && $('#itemOtherBtn').getAttribute('aria-pressed') === 'true'){
+      itemsFromText($('#fItemOther').value).forEach(function(x){
+        if (out.indexOf(x) === -1) out.push(x);
+      });
+    }
+    return out;
+  }
+
+  /* ---- CSV(엑셀) 불러오기 ---- */
+  var pendingImport = null;
+
+  function decodeCsvBuffer(buf){
+    try {
+      if (typeof TextDecoder !== 'undefined'){
+        try { return new TextDecoder('utf-8', { fatal: true }).decode(buf).replace(/^\uFEFF/, ''); }
+        catch (e1) { try { return new TextDecoder('euc-kr').decode(buf); } catch (e2) {} }
+        return new TextDecoder('utf-8').decode(buf).replace(/^\uFEFF/, '');
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function resetImportUi(){
+    pendingImport = null;
+    var box = $('#csvImportConfirm');
+    if (box) box.hidden = true;
+    var msg = $('#csvImportMsg');
+    if (msg) msg.textContent = '';
+    var f = $('#csvImportFile');
+    if (f){ try { f.value = ''; } catch (e) {} }
+  }
+
+  function handleCsvFile(file){
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var text = '';
+      try { text = decodeCsvBuffer(reader.result); } catch (e) { text = ''; }
+      var parsed = parseCustomerCsv(text);
+      if (parsed.error || !parsed.customers.length){
+        resetImportUi();
+        if (parsed.error === 'noheader'){
+          showToast('불러올 수 없어요', '이 앱에서 내려받은 CSV(엑셀) 파일인지 확인해 주세요. (이름·전화번호 칸이 있어야 해요)');
+        } else {
+          showToast('불러올 손님이 없어요', 'CSV 파일에 이름과 전화번호가 있는 줄이 없어요.');
+        }
+        return;
+      }
+      var plan = planCustomerImport(state.customers, parsed.customers, todayStr());
+      pendingImport = plan;
+      var lines = ['손님 ' + plan.total + '명 불러왔어요!'];
+      lines.push('새로 ' + plan.added + '명 · 기존 정보 ' + plan.updated + '명 보강' + (parsed.skipped ? (' · 건너뜀 ' + parsed.skipped + '줄') : ''));
+      lines.push('지금 손님 목록에 합칠까요?');
+      $('#csvImportMsg').textContent = lines.join('\n');
+      $('#csvImportConfirm').hidden = false;
+      try { $('#csvImportConfirm').scrollIntoView({ block: 'center' }); } catch (e2) {}
+    };
+    reader.onerror = function(){
+      resetImportUi();
+      showToast('파일을 읽지 못했어요', 'CSV 파일을 다시 골라 주세요.');
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function applyCustomerImport(plan){
+    if (!plan) return;
+    plan.entries.forEach(function(en){
+      localStorage.setItem(KEY.cust + en.id, JSON.stringify(en.rec));
+      if (en.sent3){
+        var sk = KEY.sent + en.id + ':3';
+        var cur = localStorage.getItem(sk);
+        if (!cur || new Date(en.sent3).getTime() > new Date(cur).getTime()) localStorage.setItem(sk, en.sent3);
+      }
+      (en.seasonSent || []).forEach(function(ss){
+        var sk2 = KEY.seasonSent + seasonSentKey(en.id, ss.itemName, ss.ym);
+        var cur2 = localStorage.getItem(sk2);
+        if (!cur2 || new Date(ss.ts).getTime() > new Date(cur2).getTime()) localStorage.setItem(sk2, ss.ts);
+      });
+    });
+  }
+
   function resetFormFields(){
     $('#fName').value = '';
     $('#fPhone').value = '';
     $('#fConsent').checked = false;
     syncConsentUi();
+    setFormItems([]);
     hideFormError();
   }
 
@@ -1817,6 +2159,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     $('#fPhone').value = formatPhone(c.phone || '');
     $('#fConsent').checked = consentOf(c);
     syncConsentUi();
+    setFormItems(customerItems(c));
     hideFormError();
     $('#saveBtn').textContent = '수정 저장하기';
     $('#editBanner').hidden = false;
@@ -1853,7 +2196,9 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     if (consent){
       consentDate = (prev && consentOf(prev) && prev.consentDate) ? prev.consentDate : today;
     }
+    var items = getFormItems();
     var rec = { id: id, name: name, phone: formatPhone(digits), buyDate: buyDate, consent: consent, consentDate: consentDate };
+    if (items.length) rec.items = items;
     if (isSampleId(id)) rec.sample = true;
     localStorage.setItem(KEY.cust + id, JSON.stringify(rec));
 
@@ -1925,6 +2270,45 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     $('#fName').addEventListener('input', hideFormError);
     $('#fConsent').addEventListener('change', syncConsentUi);
     $('#cancelEditBtn').addEventListener('click', cancelEdit);
+
+    var chipBtns = document.querySelectorAll('#itemChips .item-chip[data-item]');
+    for (var ci = 0; ci < chipBtns.length; ci++){
+      (function(btn){
+        btn.addEventListener('click', function(){
+          var on = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+        });
+      })(chipBtns[ci]);
+    }
+    $('#itemOtherBtn').addEventListener('click', function(){
+      var on = this.getAttribute('aria-pressed') === 'true';
+      this.setAttribute('aria-pressed', on ? 'false' : 'true');
+      $('#itemOtherWrap').hidden = on;
+      if (!on){ try { $('#fItemOther').focus(); } catch (e) {} }
+    });
+    $('#fItemOther').addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); try { this.blur(); } catch (e2) {} }
+    });
+
+    $('#csvImportBtn').addEventListener('click', function(){ $('#csvImportFile').click(); });
+    $('#csvImportFile').addEventListener('change', function(){
+      var f = this.files && this.files[0];
+      if (f) handleCsvFile(f);
+    });
+    $('#csvImportYes').addEventListener('click', function(){
+      if (!pendingImport){ resetImportUi(); return; }
+      var plan = pendingImport;
+      applyCustomerImport(plan);
+      resetImportUi();
+      reload();
+      ensureSeasonSel();
+      renderAll();
+      showToast('손님 ' + plan.total + '명 불러왔어요!', '새로 ' + plan.added + '명 · 기존 정보 ' + plan.updated + '명 보강했어요.');
+    });
+    $('#csvImportNo').addEventListener('click', function(){
+      resetImportUi();
+      showToast('불러오기를 취소했어요', '아무것도 바뀌지 않았어요.');
+    });
 
     var clearBtns = document.querySelectorAll('.js-clear-samples');
     for (var i = 0; i < clearBtns.length; i++){
