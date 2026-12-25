@@ -1,7 +1,7 @@
 /* 야채집 문자 도우미 — 서비스 워커 (홈 화면에 추가했을 때 인터넷이 약해도 열리게)
    페이지(index.html)는 항상 인터넷에서 새로 받고, 나머지 그림·아이콘은 캐시에서 먼저 쓴다.
    그림·아이콘을 바꿨을 때는 아래 CACHE 이름의 숫자를 올려 주세요. */
-var CACHE = 'bada-vege-sms-v2';
+var CACHE = 'bada-vege-sms-v3';
 var ASSETS = [
   './',
   './index.html',

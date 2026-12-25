@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 야채집 문자 도우미 v3 (2026-12-25): 기본 문자 문구를 빈 줄·이모티콘으로 다듬음 · {이모지} 변수 추가 · 캐시 bada-vege-sms-v3 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -232,7 +233,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700;}
 .pill-done{background:var(--green-soft);color:var(--green-deep);}
 .pill-off{background:var(--fill);color:var(--quiet);border:1px solid var(--line);}
-.ask-preview{font-size:17px;line-height:1.55;background:var(--fill);border-radius:14px;padding:12px 14px;margin:0 0 10px;color:var(--text);user-select:text;-webkit-user-select:text;}
+.ask-preview{font-size:17px;line-height:1.55;background:var(--fill);border-radius:14px;padding:12px 14px;margin:0 0 10px;color:var(--text);white-space:pre-wrap;user-select:text;-webkit-user-select:text;}
 .season-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;}
 .season-row.confirm-row{background:var(--red-soft);border-color:var(--red);}
 .season-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
@@ -415,7 +416,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
         <textarea class="tarea" id="sTpl3" rows="4" aria-label="3일 안부 문자 문구"></textarea>
         <label class="lbl-sm" for="sTplSeason" style="margin-top:14px;display:block;">제철 소식 문자 문구</label>
         <textarea class="tarea" id="sTplSeason" rows="6" aria-label="제철 소식 문자 문구"></textarea>
-        <p class="hint">바꿔 쓸 수 있는 말: <b>{이름}</b> <b>{품목}</b> <b>{출하시기}</b> <b>{가게}</b> <b>{연락처}</b> <b>{블로그}</b> <b>{레시피}</b> <b>{수신거부}</b> <b>{주소}</b> <b>{길안내}</b></p>
+        <p class="hint">바꿔 쓸 수 있는 말: <b>{이름}</b> <b>{품목}</b> <b>{출하시기}</b> <b>{이모지}</b> <b>{가게}</b> <b>{연락처}</b> <b>{블로그}</b> <b>{레시피}</b> <b>{수신거부}</b> <b>{주소}</b> <b>{길안내}</b></p>
         <button id="resetTpl" type="button" class="btn btn-soft btn-sm">기본 문구로 되돌리기</button>
       </div>
 
@@ -533,9 +534,15 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
   var DEFAULT_OPTOUT = '080-424-0100';
   var DEFAULT_ADDRESS = '제주 제주시 한경면 판포동2길 29';
   var DEFAULT_MAP = 'https://sm.ok114.kr/map/go/3DD9';
-  var DEFAULT_TPL3 = '{이름}님, {가게}입니다. 주문하신 채소는 잘 받으셨나요? 신선하게 드시고, 궁금한 점 있으시면 언제든 {연락처}으로 연락 주세요. 늘 건강하세요!';
-  var DEFAULT_TPL_SEASON = '(광고) {가게}\n{이름}님, 기다리시던 제철 {품목}({출하시기}) 출하 시작했어요!\n신선한 제철 채소 사진과 소식은 블로그에서 바로 보실 수 있어요. 전국택배 가능합니다.\n요리법 글: {레시피}\n블로그: {블로그}\n문의: {연락처}\n무료수신거부 {수신거부}';
+  /* v3 기본 문구: 읽기 편한 빈 줄 + 따뜻한 이모티콘. 가게 이름·연락처·링크는 변수로 들어간다.
+     {이모지}는 고른 제철 품목에 맞는 이모지(🍊·🥬·🥦·🎃·🥕 …)로 바뀐다. */
+  var DEFAULT_TPL3 = '{이름}님, 안녕하세요! 😊\n{가게}입니다.\n\n📦 주문하신 채소는 잘 받으셨나요?\n신선하게 맛있게 드시고,\n궁금한 점 있으시면 언제든 연락 주세요!\n\n📞 문의: {연락처}\n오늘도 늘 건강하세요! 🌿';
+  var DEFAULT_TPL_SEASON = '(광고) {가게}\n\n{이름}님, 안녕하세요! 😊\n기다리시던 제철 {품목}({출하시기}) 출하 시작했어요!\n\n{이모지} 신선한 채소 사진과 소식은\n블로그에서 바로 보실 수 있어요.\n📦 전국 택배 가능합니다.\n\n👩‍🍳 요리법 글\n{레시피}\n\n🌿 블로그 보기\n{블로그}\n\n📞 문의·주문: {연락처}\n무료수신거부 {수신거부}';
+  var DEFAULT_TPL_ASK = '안녕하세요! 😊\n{가게}입니다.\n\n🍊 감귤·단호박 등 제철 채소 출하 소식을\n문자로 받아 보시겠어요?\n\n이 문자에 \'네\'라고 답장해 주시면\n제철 소식을 보내 드릴게요! 🌿';
+  /* 예전 기본 문구(v1·v2) — 저장해 둔 게 이 문구 그대로일 때만 v3 기본 문구로 바꾼다. */
+  var OLD_DEFAULT_TPL3_V1 = '{이름}님, {가게}입니다. 주문하신 채소는 잘 받으셨나요? 신선하게 드시고, 궁금한 점 있으시면 언제든 {연락처}으로 연락 주세요. 늘 건강하세요!';
   var OLD_DEFAULT_TPL_SEASON_V1 = '(광고) {가게}\n{이름}님, 기다리시던 제철 {품목}({출하시기}) 출하 시작했어요!\n신선한 제철 채소 사진과 소식은 블로그에서 바로 보실 수 있어요. 전국택배 가능합니다.\n블로그: {블로그}\n문의: {연락처}\n무료수신거부 {수신거부}';
+  var OLD_DEFAULT_TPL_SEASON_V2 = '(광고) {가게}\n{이름}님, 기다리시던 제철 {품목}({출하시기}) 출하 시작했어요!\n신선한 제철 채소 사진과 소식은 블로그에서 바로 보실 수 있어요. 전국택배 가능합니다.\n요리법 글: {레시피}\n블로그: {블로그}\n문의: {연락처}\n무료수신거부 {수신거부}';
 
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
 
@@ -688,6 +695,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     info = info || {};
     return {
       '이름': String((cust && cust.name) || '').trim() || '고객',
+      '이모지': DEFAULT_EMOJI,
       '가게': pick(info.shop, DEFAULT_SHOP),
       '연락처': pick(info.phone, DEFAULT_PHONE),
       '블로그': pick(info.blog, DEFAULT_BLOG),
@@ -699,7 +707,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
   }
 
   function fillTemplate(tpl, map){
-    return String(tpl).replace(/\{(이름|품목|출하시기|가게|연락처|블로그|레시피|수신거부|주소|길안내)\}/g, function(m, k){
+    return String(tpl).replace(/\{(이름|품목|출하시기|이모지|가게|연락처|블로그|레시피|수신거부|주소|길안내)\}/g, function(m, k){
       return map[k] != null ? map[k] : m;
     });
   }
@@ -714,12 +722,12 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
     var map = baseVars(cust, info);
     map['품목'] = (item && item.name) || '';
     map['출하시기'] = item ? seasonRangeText(item) : '';
+    map['이모지'] = item ? seasonEmoji(item.name) : DEFAULT_EMOJI;
     return safeSmsBody(fillTemplate(template, map));
   }
 
   function buildAskMessage(info){
-    var shop = pick(info && info.shop, DEFAULT_SHOP);
-    return safeSmsBody('안녕하세요, ' + shop + '입니다. 감귤·단호박 등 제철 채소 출하 소식을 문자로 받고 싶으시면 이 문자에 \'네\'라고 답장해 주세요!');
+    return safeSmsBody(fillTemplate(DEFAULT_TPL_ASK, baseVars(null, info)));
   }
 
   function computeDue(customers, sentMap, today){
@@ -1095,10 +1103,24 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       if (shop === OLD_DEFAULT_SHOP_V1) localStorage.setItem(KEY.shop, DEFAULT_SHOP);
       else if (shop && shop.indexOf('&') !== -1) localStorage.setItem(KEY.shop, safeSmsBody(shop));
       var ts = localStorage.getItem(KEY.tplSeason);
-      if (ts === OLD_DEFAULT_TPL_SEASON_V1) localStorage.setItem(KEY.tplSeason, DEFAULT_TPL_SEASON);
-      else if (ts && ts.indexOf('&') !== -1) localStorage.setItem(KEY.tplSeason, safeSmsBody(ts));
+      if (ts && ts.indexOf('&') !== -1) localStorage.setItem(KEY.tplSeason, safeSmsBody(ts));
       var t3 = localStorage.getItem(KEY.tpl3);
       if (t3 && t3.indexOf('&') !== -1) localStorage.setItem(KEY.tpl3, safeSmsBody(t3));
+    } catch (e) {}
+  }
+
+  /* v3 문구 마이그레이션: 저장해 둔 문구가 옛 기본 문구(v1·v2)와 똑같을 때만 새 v3 기본 문구로 바꾼다.
+     손님이 직접 고친 문구는 절대 건드리지 않는다. */
+  function migrateTemplatesToV3(){
+    try {
+      function norm(s){ return String(s == null ? '' : s).replace(/\r\n/g, '\n').trim(); }
+      var t3 = localStorage.getItem(KEY.tpl3);
+      if (t3 !== null && norm(t3) === OLD_DEFAULT_TPL3_V1) localStorage.setItem(KEY.tpl3, DEFAULT_TPL3);
+      var ts = localStorage.getItem(KEY.tplSeason);
+      if (ts !== null){
+        var n = norm(ts);
+        if (n === OLD_DEFAULT_TPL_SEASON_V1 || n === OLD_DEFAULT_TPL_SEASON_V2) localStorage.setItem(KEY.tplSeason, DEFAULT_TPL_SEASON);
+      }
     } catch (e) {}
   }
 
@@ -2032,7 +2054,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
       state.pendingSeasonDeleteId = null;
       ensureSeasonSel();
       renderAll();
-      showToast('기본 품목으로 되돌렸어요', '처음 들어 있던 제철 품목 11가지로 바꿨어요.');
+      showToast('기본 품목으로 되돌렸어요', '처음 들어 있던 제철 품목 15가지로 바꿨어요.');
     });
 
     $('#printBtn').addEventListener('click', function(){
@@ -2083,6 +2105,7 @@ select.tfield.select-big{appearance:none;-webkit-appearance:none;}
   function init(){
     applyTestMode();
     migrateV1Data();
+    migrateTemplatesToV3();
     migrateSeasonToV2();
     seedIfNeeded();
     seedSeasonIfNeeded();
